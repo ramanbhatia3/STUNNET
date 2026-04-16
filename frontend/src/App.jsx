@@ -6,7 +6,6 @@ import Feed from './pages/Feed';
 import Profile from './pages/Profile';
 
 function App() {
-  // Global Theme Logic
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'dark');
 
   useEffect(() => {
@@ -25,18 +24,10 @@ function App() {
   return (
     <Router>
       <Routes>
-        {/* The Landing Page */}
-        <Route 
-          path="/" 
-          element={<Landing toggleTheme={toggleTheme} theme={theme} />} 
-        />
-        
-        {/* The Login Page */}
-        <Route path="/login" element={<Login />} />
-        <Route path="/feed" element={<Feed />} />
-        <Route path="/profile" element={<Profile />} />
-        
-        {/* We will add the /feed and /admin routes here later */}
+        <Route path="/" element={<Landing toggleTheme={toggleTheme} theme={theme} />} />
+        <Route path="/login" element={<Login toggleTheme={toggleTheme} theme={theme} />} />
+        <Route path="/feed" element={<Feed toggleTheme={toggleTheme} theme={theme} />} />
+        <Route path="/profile" element={<Profile toggleTheme={toggleTheme} theme={theme} />} />
       </Routes>
     </Router>
   );

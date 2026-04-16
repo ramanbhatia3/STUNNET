@@ -1,16 +1,14 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { LogOut, Hexagon, Home, Megaphone, Search, PenSquare, Edit3, Save, X, Code, FolderGit2, UserIcon } from 'lucide-react';
+import { LogOut, Hexagon, Home, Megaphone, Search, PenSquare, Edit3, Save, X, Code, FolderGit2, UserIcon, Sun, Moon } from 'lucide-react';
 import axios from 'axios';
 
-function Profile() {
-  const [user, setUser] = useState(null); // Used for sidebar logic
+function Profile({ toggleTheme, theme }) {
+  const [user, setUser] = useState(null); 
   const [profile, setProfile] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
-  
   const [techStackInput, setTechStackInput] = useState('');
   const [projects, setProjects] = useState([]);
-  
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -50,13 +48,16 @@ function Profile() {
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#050505] text-gray-900 dark:text-gray-100 font-sans">
       
-      {/* Top Navbar - Identical to Feed */}
+      {/* Top Navbar with Theme Toggle added */}
       <nav className="fixed top-0 w-full backdrop-blur-xl bg-white/90 dark:bg-black/90 border-b border-gray-200 dark:border-white/10 z-50 h-16 flex items-center">
         <div className="max-w-7xl w-full mx-auto px-4 md:px-6 flex justify-between items-center">
           <Link to="/feed" className="flex items-center gap-2 text-xl font-black tracking-tight text-indigo-600 dark:text-indigo-400">
             <Hexagon className="w-6 h-6 fill-indigo-600/20" /> STUNNET.
           </Link>
           <div className="flex items-center gap-3">
+            <button onClick={toggleTheme} className="p-2 rounded-full border border-gray-200 dark:border-white/10 bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 transition-all duration-300 mr-2">
+              {theme === 'light' ? <Moon className="w-4 h-4 text-gray-800" /> : <Sun className="w-4 h-4 text-yellow-400" />}
+            </button>
             <span className="text-sm font-semibold text-gray-700 dark:text-gray-300 hidden sm:block">{user.name}</span>
             <button onClick={handleLogout} className="p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-500/10 text-gray-500 hover:text-red-500 transition-colors">
               <LogOut className="w-4 h-4" />
@@ -65,10 +66,10 @@ function Profile() {
         </div>
       </nav>
 
-      {/* Main Container - Explorable 2 Column Layout */}
+      {/* Main Container */}
       <div className="max-w-7xl mx-auto px-4 md:px-6 pt-24 pb-12 flex flex-col md:flex-row gap-6 items-start">
         
-        {/* Left Sidebar - Identical to Feed (But "My Profile" is active) */}
+        {/* Left Sidebar */}
         <aside className="w-full md:w-64 shrink-0 md:sticky md:top-24 space-y-1">
           <div className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 px-3">Feeds</div>
           <Link to="/feed" className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-gray-100 dark:hover:bg-white/5 text-gray-600 dark:text-gray-400 transition-all">
@@ -99,15 +100,14 @@ function Profile() {
             </div>
           </div>
 
-          {/* Details & Activity Layout */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            
-            {/* Tech Stack & Projects */}
             <div className="space-y-4">
+              
+              {/* Tech Stack (BUG FIXED) */}
               <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-2xl p-5 shadow-sm">
                 <h3 className="text-sm font-bold mb-3 flex items-center gap-2 text-indigo-500 uppercase tracking-wide"><Code className="w-4 h-4" /> Tech Stack</h3>
                 {isEditing ? (
-                  <textarea value={techStackInput} onChange={(e) => setTechStackInput(e.target.value)} placeholder="React, Node.js..." className="w-full bg-gray-50 border border-gray-200 rounded-lg p-2.5 text-xs outline-none focus:border-indigo-500" rows="2" />
+                  <textarea value={techStackInput} onChange={(e) => setTechStackInput(e.target.value)} placeholder="React, Node.js..." className="w-full bg-gray-50 dark:bg-black/50 border border-gray-200 dark:border-white/10 dark:text-white rounded-lg p-2.5 text-xs outline-none focus:border-indigo-500" rows="2" />
                 ) : (
                   <div className="flex flex-wrap gap-1.5">
                     {profile.techStack?.length > 0 ? profile.techStack.map((tech, i) => (
@@ -117,6 +117,7 @@ function Profile() {
                 )}
               </div>
 
+              {/* Projects (BUG FIXED) */}
               <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-2xl p-5 shadow-sm">
                 <div className="flex justify-between items-center mb-3">
                   <h3 className="text-sm font-bold flex items-center gap-2 text-cyan-500 uppercase tracking-wide"><FolderGit2 className="w-4 h-4" /> Projects</h3>
@@ -125,11 +126,11 @@ function Profile() {
                 <div className="space-y-3">
                   {isEditing ? (
                     projects.map((proj, i) => (
-                      <div key={i} className="bg-gray-50 border border-gray-200 p-3 rounded-lg space-y-2">
+                      <div key={i} className="bg-gray-50 dark:bg-black/50 border border-gray-200 dark:border-white/10 p-3 rounded-lg space-y-2">
                         <div className="flex justify-between items-center"><span className="text-[10px] font-bold text-gray-400">PROJECT {i+1}</span> <button onClick={() => setProjects(projects.filter((_, idx) => idx !== i))}><X className="w-3 h-3 text-red-500"/></button></div>
-                        <input type="text" placeholder="Title" value={proj.title} onChange={(e) => updateProject(i, 'title', e.target.value)} className="w-full bg-transparent border-b border-gray-300 text-xs font-bold pb-1 outline-none" />
-                        <input type="text" placeholder="Description" value={proj.description} onChange={(e) => updateProject(i, 'description', e.target.value)} className="w-full bg-transparent border-b border-gray-300 text-xs pb-1 outline-none" />
-                        <input type="text" placeholder="Link" value={proj.link} onChange={(e) => updateProject(i, 'link', e.target.value)} className="w-full bg-transparent border-b border-gray-300 text-xs text-blue-500 pb-1 outline-none" />
+                        <input type="text" placeholder="Title" value={proj.title} onChange={(e) => updateProject(i, 'title', e.target.value)} className="w-full bg-transparent border-b border-gray-300 dark:border-gray-600 dark:text-white text-xs font-bold pb-1 outline-none" />
+                        <input type="text" placeholder="Description" value={proj.description} onChange={(e) => updateProject(i, 'description', e.target.value)} className="w-full bg-transparent border-b border-gray-300 dark:border-gray-600 dark:text-white text-xs pb-1 outline-none" />
+                        <input type="text" placeholder="Link" value={proj.link} onChange={(e) => updateProject(i, 'link', e.target.value)} className="w-full bg-transparent border-b border-gray-300 dark:border-gray-600 text-xs text-blue-500 pb-1 outline-none" />
                       </div>
                     ))
                   ) : (
