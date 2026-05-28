@@ -6,14 +6,14 @@ function Feed() {
   const [user, setUser] = useState(null);
   const [posts, setPosts] = useState([]);
   const [activeTab, setActiveTab] = useState('all');
-  const [isLoading, setIsLoading] = useState(true); // Loading Feed State
+  const [isLoading, setIsLoading] = useState(true); 
   
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [postType, setPostType] = useState('blog');
   const [itemStatus, setItemStatus] = useState('lost');
   const [images, setImages] = useState([]);
-  const [isPosting, setIsPosting] = useState(false); // Creating Post State
+  const [isPosting, setIsPosting] = useState(false); 
   const fileInputRef = useRef(null);
 
   const [openComments, setOpenComments] = useState({});
@@ -28,9 +28,10 @@ function Feed() {
     setIsLoading(true);
     try {
       const token = localStorage.getItem('token');
+      // FIXED SYNTAX HERE
       const url = activeTab === 'all' 
-        ? 'http://localhost:5000/api/posts' 
-        : `http://localhost:5000/api/posts?type=${activeTab}`;
+        ? `${import.meta.env.VITE_API_URL}/api/posts` 
+        : `${import.meta.env.VITE_API_URL}/api/posts?type=${activeTab}`;
       const { data } = await axios.get(url, { headers: { Authorization: `Bearer ${token}` } });
       setPosts(data);
     } catch (error) {
@@ -58,7 +59,8 @@ function Feed() {
       if (postType === 'lost-found') formData.append('itemStatus', itemStatus);
       Array.from(images).forEach(file => formData.append('images', file));
 
-      await axios.post('http://localhost:5000/api/posts', formData, {
+      // FIXED SYNTAX HERE
+      await axios.post(`${import.meta.env.VITE_API_URL}/api/posts`, formData, {
         headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'multipart/form-data' }
       });
       setTitle(''); setContent(''); setImages([]); fetchPosts();
@@ -80,7 +82,8 @@ function Feed() {
         }
         return post;
       }));
-      await axios.put(`http://localhost:5000/api/posts/${postId}/like`, {}, { headers: { Authorization: `Bearer ${token}` } });
+      // FIXED SYNTAX HERE
+      await axios.put(`${import.meta.env.VITE_API_URL}/api/posts/${postId}/like`, {}, { headers: { Authorization: `Bearer ${token}` } });
     } catch (error) { fetchPosts(); }
   };
 
@@ -89,7 +92,8 @@ function Feed() {
     if (!text || !text.trim()) return;
     try {
       const token = localStorage.getItem('token');
-      await axios.post(`http://localhost:5000/api/posts/${postId}/comment`, { text }, { headers: { Authorization: `Bearer ${token}` } });
+      // FIXED SYNTAX HERE
+      await axios.post(`${import.meta.env.VITE_API_URL}/api/posts/${postId}/comment`, { text }, { headers: { Authorization: `Bearer ${token}` } });
       setCommentInputs({ ...commentInputs, [postId]: '' });
       fetchPosts(); 
     } catch (error) { console.error(error); }
@@ -99,7 +103,6 @@ function Feed() {
 
   return (
     <div className="w-full space-y-4">
-      {/* Horizontal Tabs */}
       <div className="flex gap-2 overflow-x-auto pb-2 mb-4 scrollbar-hide">
         <button onClick={() => setActiveTab('all')} className={`px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-colors ${activeTab === 'all' ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 text-gray-500 hover:bg-gray-50 dark:hover:bg-white/5'}`}>All Activity</button>
         <button onClick={() => setActiveTab('announcement')} className={`px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-colors ${activeTab === 'announcement' ? 'bg-purple-600 text-white' : 'bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 text-gray-500 hover:bg-gray-50 dark:hover:bg-white/5'}`}>Announcements</button>
@@ -107,7 +110,6 @@ function Feed() {
         <button onClick={() => setActiveTab('lost-found')} className={`px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-colors ${activeTab === 'lost-found' ? 'bg-pink-600 text-white' : 'bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 text-gray-500 hover:bg-gray-50 dark:hover:bg-white/5'}`}>Lost & Found</button>
       </div>
 
-      {/* Create Post UI */}
       {user.role === 'admin' || activeTab !== 'announcement' ? (
         <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-2xl p-4 shadow-sm">
           {(activeTab === 'all' || postType === 'lost-found') && (
@@ -154,7 +156,6 @@ function Feed() {
          </div>
       )}
 
-      {/* Posts Feed Loader */}
       {isLoading ? (
         <div className="flex justify-center py-10"><Loader2 className="w-8 h-8 animate-spin text-indigo-500" /></div>
       ) : (
@@ -190,7 +191,8 @@ function Feed() {
                   {post.images?.length > 0 && (
                     <div className="grid grid-cols-2 gap-2 mb-3">
                       {post.images.map((imgUrl, i) => (
-                        <img key={i} src={imgUrl.startsWith('http') ? imgUrl : `http://localhost:5000${imgUrl}`} alt="upload" className="rounded-xl object-cover w-full h-48 border border-gray-100 dark:border-white/5" />
+                        // FIXED SYNTAX HERE
+                        <img key={i} src={imgUrl.startsWith('http') ? imgUrl : `${import.meta.env.VITE_API_URL}${imgUrl}`} alt="upload" className="rounded-xl object-cover w-full h-48 border border-gray-100 dark:border-white/5" />
                       ))}
                     </div>
                   )}

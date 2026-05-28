@@ -14,7 +14,8 @@ function PublicProfile() {
   const fetchProfile = async () => {
     try {
       const token = localStorage.getItem('token');
-      const { data } = await axios.get(`http://localhost:5000/api/users/${id}`, { headers: { Authorization: `Bearer ${token}` } });
+      // FIXED SYNTAX HERE
+      const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/users/${id}`, { headers: { Authorization: `Bearer ${token}` } });
       setProfile(data.profile);
       setPosts(data.posts);
       
@@ -26,7 +27,8 @@ function PublicProfile() {
   const handleFollow = async () => {
     try {
       const token = localStorage.getItem('token');
-      await axios.put(`http://localhost:5000/api/users/${id}/follow`, {}, { headers: { Authorization: `Bearer ${token}` } });
+      // FIXED SYNTAX HERE
+      await axios.put(`${import.meta.env.VITE_API_URL}/api/users/${id}/follow`, {}, { headers: { Authorization: `Bearer ${token}` } });
       setIsFollowing(!isFollowing);
       fetchProfile();
     } catch (error) { console.error("Error", error); }

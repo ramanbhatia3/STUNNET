@@ -24,7 +24,8 @@ function Vault() {
   const fetchResources = async () => {
     try {
       const token = localStorage.getItem('token');
-      const { data } = await axios.get('http://localhost:5000/api/hub/resources', { headers: { Authorization: `Bearer ${token}` } });
+      // FIXED SYNTAX HERE
+      const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/hub/resources`, { headers: { Authorization: `Bearer ${token}` } });
       setResources(data);
     } catch (error) { console.error("Error", error); } 
     finally { setIsLoading(false); }
@@ -40,7 +41,8 @@ function Vault() {
       formData.append('title', title); formData.append('subject', subject);
       formData.append('semester', semester); formData.append('branch', branch);
       formData.append('file', file);
-      await axios.post('http://localhost:5000/api/hub/resources', formData, { headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'multipart/form-data' } });
+      // FIXED SYNTAX HERE
+      await axios.post(`${import.meta.env.VITE_API_URL}/api/hub/resources`, formData, { headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'multipart/form-data' } });
       setTitle(''); setSubject(''); setFile(null); fetchResources(); 
     } catch (error) { alert("Error uploading file."); } 
     finally { setIsUploading(false); }
@@ -57,7 +59,8 @@ function Vault() {
         }
         return res;
       }));
-      await axios.put(`http://localhost:5000/api/hub/resources/${id}/upvote`, {}, { headers: { Authorization: `Bearer ${token}` } });
+      // FIXED SYNTAX HERE
+      await axios.put(`${import.meta.env.VITE_API_URL}/api/hub/resources/${id}/upvote`, {}, { headers: { Authorization: `Bearer ${token}` } });
     } catch (error) { fetchResources(); }
   };
 

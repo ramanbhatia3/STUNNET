@@ -8,7 +8,7 @@ function DashboardLayout({ toggleTheme, theme }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState([]);
   const [isSearching, setIsSearching] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false); // Mobile Menu State
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   
   const location = useLocation();
   const navigate = useNavigate();
@@ -24,13 +24,13 @@ function DashboardLayout({ toggleTheme, theme }) {
     navigate('/login');
   };
 
-  // Debounced Search Logic
   useEffect(() => {
     if (searchQuery.trim().length > 1) {
       const delayDebounceFn = setTimeout(async () => {
         try {
           const token = localStorage.getItem('token');
-          const { data } = await axios.get(`http://localhost:5000/api/users/search?keyword=${searchQuery}`, {
+          // FIXED SYNTAX HERE
+          const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/users/search?keyword=${searchQuery}`, {
             headers: { Authorization: `Bearer ${token}` }
           });
           setSearchResults(data);
@@ -59,12 +59,10 @@ function DashboardLayout({ toggleTheme, theme }) {
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#050505] text-gray-900 dark:text-gray-100 font-sans selection:bg-indigo-500 selection:text-white relative">
       
-      {/* Top Navbar */}
       <nav className="fixed top-0 w-full backdrop-blur-xl bg-white/90 dark:bg-black/90 border-b border-gray-200 dark:border-white/10 z-50 h-16 flex items-center">
         <div className="max-w-7xl w-full mx-auto px-4 md:px-6 flex justify-between items-center gap-4">
           
           <div className="flex items-center gap-2">
-            {/* Mobile Hamburger Button */}
             <button 
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} 
               className="md:hidden p-1.5 -ml-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 text-gray-600 dark:text-gray-300"
@@ -76,7 +74,6 @@ function DashboardLayout({ toggleTheme, theme }) {
             </Link>
           </div>
           
-          {/* Search Bar */}
           <div className="flex-1 max-w-md relative hidden sm:block">
             <div className="relative">
               <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -89,7 +86,6 @@ function DashboardLayout({ toggleTheme, theme }) {
               />
             </div>
             
-            {/* Search Dropdown */}
             {isSearching && (
               <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-2xl shadow-xl overflow-hidden z-50 max-h-96 overflow-y-auto">
                 {searchResults.length > 0 ? (
@@ -109,7 +105,6 @@ function DashboardLayout({ toggleTheme, theme }) {
             )}
           </div>
 
-          {/* Quick Actions */}
           <div className="flex items-center gap-1.5 md:gap-3 shrink-0">
             <button className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 transition-colors relative text-gray-600 dark:text-gray-300">
               <Bell className="w-5 h-5" />
@@ -130,15 +125,12 @@ function DashboardLayout({ toggleTheme, theme }) {
         </div>
       </nav>
 
-      {/* Main Container */}
       <div className="max-w-7xl mx-auto px-4 md:px-6 pt-16 md:pt-24 pb-12 flex flex-col md:flex-row gap-8 items-start relative">
         
-        {/* Mobile Overlay */}
         {isMobileMenuOpen && (
           <div className="fixed inset-0 bg-black/50 z-30 md:hidden" onClick={() => setIsMobileMenuOpen(false)} />
         )}
 
-        {/* Universal Sidebar (Slide-in on mobile, sticky on desktop) */}
         <aside className={`fixed md:sticky top-0 md:top-24 left-0 h-screen md:h-auto w-64 bg-white dark:bg-[#050505] md:bg-transparent md:dark:bg-transparent z-40 border-r border-gray-200 dark:border-white/10 md:border-none transform transition-transform duration-300 ease-in-out p-6 md:p-0 pt-20 md:pt-0 overflow-y-auto ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}`}>
           <div className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 px-3">Campus Hub</div>
           <Link onClick={() => setIsMobileMenuOpen(false)} to="/hub/feed" className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all ${isActive('/feed') ? 'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400' : 'hover:bg-gray-100 dark:hover:bg-white/5 text-gray-600 dark:text-gray-400'}`}>
@@ -162,7 +154,6 @@ function DashboardLayout({ toggleTheme, theme }) {
           </Link>
         </aside>
 
-        {/* Center Content Column */}
         <main className="flex-1 w-full max-w-2xl min-h-[500px] mt-6 md:mt-0">
           <div onClick={() => setIsSearching(false)}> 
             <Outlet /> 

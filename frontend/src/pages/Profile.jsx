@@ -16,7 +16,8 @@ function Profile() {
   const fetchProfile = async () => {
     try {
       const token = localStorage.getItem('token');
-      const { data } = await axios.get('http://localhost:5000/api/users/profile', { headers: { Authorization: `Bearer ${token}` } });
+      // FIXED SYNTAX HERE
+      const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/users/profile`, { headers: { Authorization: `Bearer ${token}` } });
       setProfile(data);
       setTechStackInput(data.techStack?.join(', ') || '');
       setProjects(data.projects || []);
@@ -28,7 +29,8 @@ function Profile() {
     try {
       const token = localStorage.getItem('token');
       const techStackArray = techStackInput.split(',').map(item => item.trim()).filter(item => item !== '');
-      const { data } = await axios.put('http://localhost:5000/api/users/profile', { techStack: techStackArray, projects }, { headers: { Authorization: `Bearer ${token}` } });
+      // FIXED SYNTAX HERE
+      const { data } = await axios.put(`${import.meta.env.VITE_API_URL}/api/users/profile`, { techStack: techStackArray, projects }, { headers: { Authorization: `Bearer ${token}` } });
       setProfile(prev => ({ ...prev, ...data }));
       setIsEditing(false);
     } catch (error) { alert("Error updating profile"); }

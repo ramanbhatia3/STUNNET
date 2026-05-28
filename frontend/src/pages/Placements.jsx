@@ -23,7 +23,8 @@ function Placements() {
   const fetchJobs = async () => {
     try {
       const token = localStorage.getItem('token');
-      const { data } = await axios.get('http://localhost:5000/api/hub/jobs', { headers: { Authorization: `Bearer ${token}` } });
+      // FIXED SYNTAX HERE
+      const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/hub/jobs`, { headers: { Authorization: `Bearer ${token}` } });
       setJobs(data);
     } catch (error) { console.error("Error fetching jobs:", error); } 
     finally { setIsLoading(false); }
@@ -34,7 +35,8 @@ function Placements() {
     setIsPosting(true);
     try {
       const token = localStorage.getItem('token');
-      await axios.post('http://localhost:5000/api/hub/jobs', { title, company, description, applyLink, roleType }, { headers: { Authorization: `Bearer ${token}` } });
+      // FIXED SYNTAX HERE
+      await axios.post(`${import.meta.env.VITE_API_URL}/api/hub/jobs`, { title, company, description, applyLink, roleType }, { headers: { Authorization: `Bearer ${token}` } });
       setTitle(''); setCompany(''); setDescription(''); setApplyLink(''); fetchJobs();
     } catch (error) { alert("Error posting opportunity"); } 
     finally { setIsPosting(false); }

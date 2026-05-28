@@ -16,9 +16,10 @@ function Login({ toggleTheme, theme }) {
     setIsLoading(true);
 
     try {
+      // FIXED SYNTAX HERE
       const { data } = await axios.post(
-        "http://localhost:5000/api/auth/login",
-        { rollNo, password },
+        `${import.meta.env.VITE_API_URL}/api/auth/login`,
+        { rollNo, password }
       );
       localStorage.setItem("token", data.token);
       localStorage.setItem("userInfo", JSON.stringify(data));
@@ -35,10 +36,8 @@ function Login({ toggleTheme, theme }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-[#050505] text-gray-900 dark:text-gray-100 font-sans selection:bg-indigo-500 selection:text-white relative overflow-hidden">
-      {/* Background Grid Pattern */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none z-0"></div>
 
-      {/* Top Navbar */}
       <nav className="w-full backdrop-blur-xl bg-white/60 dark:bg-black/50 border-b border-gray-200/50 dark:border-white/10 z-50 fixed top-0">
         <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
           <Link
@@ -61,7 +60,6 @@ function Login({ toggleTheme, theme }) {
         </div>
       </nav>
 
-      {/* Main Login Area */}
       <main className="flex-1 flex items-center justify-center p-6 relative z-10 pt-24 pb-12">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-indigo-500/10 blur-[100px] rounded-full pointer-events-none"></div>
 
@@ -122,7 +120,6 @@ function Login({ toggleTheme, theme }) {
         </div>
       </main>
 
-      {/* Footer */}
       <footer className="border-t border-gray-200/50 dark:border-white/10 py-6 relative z-10 bg-white/10 dark:bg-black/10 backdrop-blur-md mt-auto">
         <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-500 dark:text-gray-400 text-sm">
           <div>© 2026 STUNNET. All rights reserved.</div>
