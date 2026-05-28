@@ -4,7 +4,6 @@ const cors = require('cors');
 const connectDB = require('./config/db');
 const path = require('path');
 
-
 dotenv.config();
 
 // Connect to database
@@ -16,8 +15,6 @@ const app = express();
 app.use(cors());
 app.use(express.json()); 
 
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
-
 
 app.get('/', (req, res) => {
     res.send('STUNNET API is running...');
@@ -28,6 +25,8 @@ app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/posts', require('./routes/postRoutes'));
 
 app.use('/api/users', require('./routes/userRoutes'));
+
+app.use('/api/hub', require('./routes/hubRoutes'));
 
 
 const PORT = process.env.PORT

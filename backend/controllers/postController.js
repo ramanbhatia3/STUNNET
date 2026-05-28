@@ -1,20 +1,18 @@
 const Post = require('../models/Post');
 
-// @desc    Create a new post (Blog, Lost&Found, or Announcement)
+// @desc    Create a new post
 // @route   POST /api/posts
 // @access  Private
 const createPost = async (req, res) => {
     const { type, title, content, itemStatus } = req.body;
 
-    // Only admins can post announcements
     if (type === 'announcement' && req.user.role !== 'admin') {
         return res.status(403).json({ message: 'Only admins can post announcements.' });
     }
 
-    // Get image paths if files were uploaded
     let imagePaths = [];
     if (req.files && req.files.length > 0) {
-        imagePaths = req.files.map(file => `/${file.path.replace(/\\/g, '/')}`);
+        imagePaths = req.files.map(file => file.path); 
     }
 
     try {
@@ -32,6 +30,7 @@ const createPost = async (req, res) => {
         res.status(400).json({ message: error.message });
     }
 };
+
 
 // @desc    Get all posts (The personalized feed)
 // @route   GET /api/posts

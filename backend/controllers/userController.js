@@ -7,15 +7,9 @@ const Post = require('../models/Post');
 const getUserProfile = async (req, res) => {
     try {
         const user = await User.findById(req.user._id).select('-password');
-        
         if (user) {
-            // Fetch all posts made by this user
             const userPosts = await Post.find({ author: user._id }).sort({ createdAt: -1 });
-            
-            res.json({
-                ...user._doc,
-                posts: userPosts
-            });
+            res.json({ ...user._doc, posts: userPosts });
         } else {
             res.status(404).json({ message: 'User not found' });
         }
@@ -24,7 +18,7 @@ const getUserProfile = async (req, res) => {
     }
 };
 
-// @desc    Update user profile (Tech Stack, Projects, etc.)
+// @desc    Update user profile 
 // @route   PUT /api/users/profile
 // @access  Private
 const updateUserProfile = async (req, res) => {
@@ -32,28 +26,17 @@ const updateUserProfile = async (req, res) => {
         const user = await User.findById(req.user._id);
 
         if (user) {
-            // Update
             user.name = req.body.name || user.name;
             user.course = req.body.course || user.course;
             user.branch = req.body.branch || user.branch;
             
-            // replace 
             if (req.body.techStack) user.techStack = req.body.techStack;
             if (req.body.projects) user.projects = req.body.projects;
             if (req.body.profilePicture) user.profilePicture = req.body.profilePicture;
 
             const updatedUser = await user.save();
 
-            res.json({
-                _id: updatedUser._id,
-                rollNo: updatedUser.rollNo,
-                name: updatedUser.name,
-                course: updatedUser.course,
-                branch: updatedUser.branch,
-                techStack: updatedUser.techStack,
-                projects: updatedUser.projects,
-                profilePicture: updatedUser.profilePicture
-            });
+            res.json(updatedUser);
         } else {
             res.status(404).json({ message: 'User not found' });
         }
@@ -62,31 +45,51 @@ const updateUserProfile = async (req, res) => {
     }
 };
 
-// @desc    Get all students (For the campus directory/network)
+// @desc    Get all students 
 // @route   GET /api/users
 // @access  Private
 const getAllStudents = async (req, res) => {
     try {
-        // Find all users who are students, exclude passwords
-        const students = await User.find({ role: 'student' }).select('-password');
+        const students = await User.find({}).select('-password');
         res.json(students);
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
 };
 
-// @desc    Get specific user profile by ID (To view someone else's profile)
+// --- NEW FEATURES FOR SEARCH & FOLLOW ---
+
+// @desc    Search users by name or roll number
+// @route   GET /api/users/search?keyword=raman
+// @access  Private
+const searchUsers = async (req, res) => {
+    const keyword = req.query.keyword ? {
+        $or: [
+            { name: { $regex: req.query.keyword, $options: 'i' } },
+            { rollNo: { $regex: req.query.keyword, $options: 'i' } }
+        ]
+    } : {};
+
+    try {
+        // Find users matching keyword, exclude the current logged-in user
+        const users = await User.find({ ...keyword, _id: { $ne: req.user._id } }).select('-password');
+        res.json(users);
+    } catch (error) {
+        res.status(500).json({ message: 'Error searching users' });
+    }
+};
+
+// @desc    Get specific user profile by ID (Public Profile)
 // @route   GET /api/users/:id
 // @access  Private
 const getUserById = async (req, res) => {
     try {
+        // Get the user and also populate their followers/following to get counts
         const user = await User.findById(req.params.id).select('-password');
         if (user) {
+            // Fetch posts made by this user
             const userPosts = await Post.find({ author: user._id }).sort({ createdAt: -1 });
-            res.json({
-                ...user._doc,
-                posts: userPosts
-            });
+            res.json({ profile: user, posts: userPosts });
         } else {
             res.status(404).json({ message: 'User not found' });
         }
@@ -95,4 +98,40 @@ const getUserById = async (req, res) => {
     }
 };
 
-module.exports = { getUserProfile, updateUserProfile, getAllStudents, getUserById };
+// @desc    Follow / Unfollow User
+// @route   PUT /api/users/:id/follow
+// @access  Private
+const toggleFollowUser = async (req, res) => {
+    try {
+        const targetUser = await User.findById(req.params.id);
+        const currentUser = await User.findById(req.user._id);
+
+        if (!targetUser) return res.status(404).json({ message: 'User not found' });
+        
+        // Cannot follow yourself
+        if (targetUser._id.toString() === currentUser._id.toString()) {
+            return res.status(400).json({ message: "You cannot follow yourself" });
+        }
+
+        const isFollowing = currentUser.following.includes(targetUser._id);
+
+        if (isFollowing) {
+            // Unfollow logic
+            currentUser.following = currentUser.following.filter(id => id.toString() !== targetUser._id.toString());
+            targetUser.followers = targetUser.followers.filter(id => id.toString() !== currentUser._id.toString());
+        } else {
+            // Follow logic
+            currentUser.following.push(targetUser._id);
+            targetUser.followers.push(currentUser._id);
+        }
+
+        await currentUser.save();
+        await targetUser.save();
+
+        res.json({ message: isFollowing ? 'Unfollowed successfully' : 'Followed successfully' });
+    } catch (error) {
+        res.status(500).json({ message: 'Error updating follow status' });
+    }
+};
+
+module.exports = { getUserProfile, updateUserProfile, getAllStudents, searchUsers, getUserById, toggleFollowUser };

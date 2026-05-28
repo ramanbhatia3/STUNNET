@@ -1,43 +1,50 @@
+const cloudinary = require('cloudinary').v2;
+const { CloudinaryStorage } = require('multer-storage-cloudinary');
 const multer = require('multer');
-const path = require('path');
-const fs = require('fs');
+const dotenv = require('dotenv');
 
-// folder
-const uploadDir = path.join(__dirname, '../uploads');
-if (!fs.existsSync(uploadDir)) {
-    fs.mkdirSync(uploadDir);
-}
+dotenv.config();
 
-// storage engine
-const storage = multer.diskStorage({
-    destination(req, file, cb) {
-        cb(null, 'uploads/'); 
-    },
-    filename(req, file, cb) {
-        cb(null, `${req.user._id}-${Date.now()}${path.extname(file.originalname)}`);
+cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET
+});
+
+const storage = new CloudinaryStorage({
+    cloudinary: cloudinary,
+    params: async (req, file) => {
+        
+        // 1. THE PDF CHEAT CODE: Treat as image, force PDF format, NO transformations
+        if (file.mimetype === 'application/pdf') {
+            return {
+                folder: 'stunnet_assets',
+                resource_type: 'image', // Cloudinary requires 'image' to view PDFs inline in the browser
+                format: 'pdf'           // Locks it as a PDF so it doesn't corrupt
+            };
+        }
+        
+        // 2. Word Documents (Browsers can't open these inline anyway, so keep as raw)
+        if (file.originalname.match(/\.(doc|docx)$/i)) {
+            return {
+                folder: 'stunnet_assets',
+                resource_type: 'raw'
+            };
+        }
+        
+        // 3. Standard Images (Safe to resize and compress)
+        return {
+            folder: 'stunnet_assets',
+            allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
+            resource_type: 'image',
+            transformation: [{ width: 1000, crop: 'limit' }]
+        };
     }
 });
 
-// Check file type
-function checkFileType(file, cb) {
-    const filetypes = /jpg|jpeg|png|webp/;
-    const extname = filetypes.test(path.extname(file.originalname).toLowerCase());
-    const mimetype = filetypes.test(file.mimetype);
-
-    if (extname && mimetype) {
-        return cb(null, true);
-    } else {
-        cb('Error: Images Only (jpg, jpeg, png, webp)!');
-    }
-}
-
-// 3 images per post
-const upload = multer({
-    storage,
-    limits: { fileSize: 5000000 }, // 5MB limit 
-    fileFilter: function (req, file, cb) {
-        checkFileType(file, cb);
-    }
+const upload = multer({ 
+    storage: storage,
+    limits: { fileSize: 10000000 } // 10MB limit for PDFs
 });
 
 module.exports = upload;
