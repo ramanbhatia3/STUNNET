@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Landing from './pages/Landing';
 import Login from './pages/Login';
 import DashboardLayout from './components/DashboardLayout';
@@ -9,6 +9,21 @@ import PublicProfile from './pages/PublicProfile';
 import MeetSeniors from './pages/MeetSeniors';
 import Vault from './pages/Vault';
 import Placements from './pages/Placements';
+
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'smooth'
+    });
+  }, [pathname]);
+
+  return null;
+}
 
 // Protective Route Wrapper
 const ProtectedRoute = ({ children }) => {
@@ -20,8 +35,11 @@ function App() {
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'dark');
 
   useEffect(() => {
-    if (theme === 'dark') document.documentElement.classList.add('dark');
-    else document.documentElement.classList.remove('dark');
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
     localStorage.setItem('theme', theme);
   }, [theme]);
 
@@ -29,12 +47,14 @@ function App() {
 
   return (
     <Router>
+      {/* ScrollToTop runs quietly inside the router */}
+      <ScrollToTop />
       <Routes>
         {/* Public Routes */}
         <Route path="/" element={<Landing toggleTheme={toggleTheme} theme={theme} />} />
         <Route path="/login" element={<Login toggleTheme={toggleTheme} theme={theme} />} />
 
-        {/* --- NEW: Auto-Redirects for old links --- */}
+        {/* --- Auto-Redirects for old links --- */}
         <Route path="/feed" element={<Navigate to="/hub/feed" replace />} />
         <Route path="/profile" element={<Navigate to="/hub/profile" replace />} />
 
@@ -44,7 +64,6 @@ function App() {
             <DashboardLayout toggleTheme={toggleTheme} theme={theme} />
           </ProtectedRoute>
         }>
-          {/* Sub-routes that render inside the Dashboard Layout */}
           <Route index element={<Navigate to="/hub/feed" />} />
           <Route path="feed" element={<Feed />} />
           <Route path="profile" element={<Profile />} />
