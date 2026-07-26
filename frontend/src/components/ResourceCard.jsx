@@ -1,4 +1,4 @@
-import { FileText, ThumbsUp, Download } from 'lucide-react';
+import { FileText, ThumbsUp, ExternalLink } from 'lucide-react';
 
 function ResourceCard({ resource, currentUserId, onUpvote }) {
   const hasUpvoted = resource.upvotes?.includes(currentUserId);
@@ -45,8 +45,8 @@ function ResourceCard({ resource, currentUserId, onUpvote }) {
           rel="noreferrer" 
           className="flex items-center gap-1.5 text-xs font-black bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl transition-all shadow-sm hover:-translate-y-0.5"
         >
-          <span>Download</span>
-          <Download className="w-3.5 h-3.5" />
+          <span>Read Document</span>
+          <ExternalLink className="w-3.5 h-3.5" />
         </a>
       </div>
     </div>

@@ -14,25 +14,21 @@ cloudinary.config({
 const storage = new CloudinaryStorage({
     cloudinary: cloudinary,
     params: async (req, file) => {
-        
-        // 1. THE PDF CHEAT CODE: Treat as image, force PDF format, NO transformations
-        if (file.mimetype === 'application/pdf') {
+        // 1. Documents
+        if (
+            file.mimetype === 'application/pdf' || 
+            file.originalname.match(/\.(doc|docx|pdf)$/i)
+        ) {
+            const cleanFileName = file.originalname.replace(/\s+/g, '_'); 
+            
             return {
                 folder: 'stunnet_assets',
-                resource_type: 'image', // Cloudinary requires 'image' to view PDFs inline in the browser
-                format: 'pdf'           // Locks it as a PDF so it doesn't corrupt
+                resource_type: 'raw',
+                public_id: `${Date.now()}-${cleanFileName}` // Keeps .pdf at the end!
             };
         }
         
-        // 2. Word Documents (Browsers can't open these inline anyway, so keep as raw)
-        if (file.originalname.match(/\.(doc|docx)$/i)) {
-            return {
-                folder: 'stunnet_assets',
-                resource_type: 'raw'
-            };
-        }
-        
-        // 3. Standard Images (Safe to resize and compress)
+        // 2. Standard Images
         return {
             folder: 'stunnet_assets',
             allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
@@ -44,7 +40,7 @@ const storage = new CloudinaryStorage({
 
 const upload = multer({ 
     storage: storage,
-    limits: { fileSize: 10000000 } // 10MB limit for PDFs
+    limits: { fileSize: 10000000 } // 10MB limit
 });
 
 module.exports = upload;
