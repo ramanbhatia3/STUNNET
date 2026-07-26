@@ -18,7 +18,7 @@ const uploadResource = async (req, res) => {
             subject,
             semester,
             branch,
-            fileUrl: req.file.path, // Cloudinary URL
+            fileUrl: req.file.path,
             uploadedBy: req.user._id
         });
 
@@ -65,7 +65,7 @@ const toggleResourceUpvote = async (req, res) => {
 };
 
 // ==========================================
-// PLACEMENTS CELL CONTROLLERS
+// PLACEMENTS CELL CONTROLLERS (ADMIN ONLY)
 // ==========================================
 
 const createJob = async (req, res) => {
@@ -79,7 +79,7 @@ const createJob = async (req, res) => {
             applyLink,
             roleType,
             postedBy: req.user._id,
-            isVerified: req.user.role === 'admin' // Auto-verify if admin posts it
+            isVerified: true //
         });
 
         const populatedJob = await Job.findById(job._id).populate('postedBy', 'name role profilePicture');
