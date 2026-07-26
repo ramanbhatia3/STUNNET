@@ -52,43 +52,38 @@ function Profile() {
 
   return (
     <div className="w-full space-y-6">
-      {/* Hero Banner Card */}
-      <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-3xl overflow-hidden shadow-sm">
-        <div className="h-32 bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500 relative">
-          <div className="absolute inset-0 bg-black/10 backdrop-blur-[2px]"></div>
-        </div>
-        <div className="px-6 pb-6 relative">
-          <div className="flex justify-between items-end -mt-12 mb-4">
-            <img 
-              src={profile.profilePicture || "https://img.freepik.com/premium-vector/default-avatar-profile-icon-social-media-user-image-gray-avatar-icon-blank-profile-silhouette-vector-illustration_561158-3485.jpg"} 
-              alt="Profile" 
-              className="w-24 h-24 rounded-full border-4 border-white dark:border-[#111] object-cover bg-gray-200 shadow-md" 
-            />
-            <button 
-              onClick={() => isEditing ? handleUpdateProfile() : setIsEditing(true)} 
-              disabled={isSaving} 
-              className={`px-5 py-2 rounded-xl text-xs font-black transition-all shadow-sm flex items-center gap-1.5 ${
-                isEditing 
-                  ? 'bg-emerald-600 text-white hover:bg-emerald-700' 
-                  : 'bg-gray-900 text-white hover:bg-indigo-600 dark:bg-white dark:text-black dark:hover:bg-indigo-400 dark:hover:text-white'
-              }`}
-            >
-              {isSaving ? <><Loader2 className="w-3.5 h-3.5 animate-spin"/> Saving Changes...</> : isEditing ? 'Save Profile' : 'Edit Profile'}
-            </button>
+      <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-3xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
+          <img 
+            src={profile.profilePicture || "https://img.freepik.com/premium-vector/default-avatar-profile-icon-social-media-user-image-gray-avatar-icon-blank-profile-silhouette-vector-illustration_561158-3485.jpg"} 
+            alt="Profile" 
+            className="w-16 h-16 md:w-20 md:h-20 rounded-full border border-gray-200 dark:border-white/10 object-cover bg-gray-200 shadow-sm shrink-0" 
+          />
+          <div>
+            <h1 className="text-xl md:text-2xl font-black text-gray-900 dark:text-white mb-1">{profile.name}</h1>
+            <p className="text-xs md:text-sm text-gray-500 dark:text-gray-400 font-bold flex items-center gap-2">
+              <span>Roll No: {profile.rollNo}</span>
+              <span>•</span>
+              <span>{profile.course || "B.Tech"} {profile.branch || "CSE"}</span>
+            </p>
           </div>
-          
-          <h1 className="text-2xl md:text-3xl font-black mb-1 text-gray-900 dark:text-white">{profile.name}</h1>
-          <p className="text-xs md:text-sm text-gray-500 dark:text-gray-400 font-bold flex items-center gap-2">
-            <span>Roll No: {profile.rollNo}</span>
-            <span>•</span>
-            <span>{profile.course || "B.Tech"} {profile.branch || "CSE"}</span>
-          </p>
         </div>
+        <button 
+          onClick={() => isEditing ? handleUpdateProfile() : setIsEditing(true)} 
+          disabled={isSaving} 
+          className={`px-5 py-2.5 rounded-xl text-xs font-black transition-all shadow-sm flex items-center justify-center gap-1.5 shrink-0 ${
+            isEditing 
+              ? 'bg-emerald-600 text-white hover:bg-emerald-700' 
+              : 'bg-gray-900 text-white hover:bg-indigo-600 dark:bg-white dark:text-black dark:hover:bg-indigo-400 dark:hover:text-white'
+          }`}
+        >
+          {isSaving ? <><Loader2 className="w-3.5 h-3.5 animate-spin"/> Saving Changes...</> : isEditing ? 'Save Profile' : 'Edit Profile'}
+        </button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-6">
-          {/* Tech Stack Card */}
+          {/* Tech Stack */}
           <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-3xl p-6 shadow-sm">
             <h3 className="text-xs font-black mb-4 flex items-center gap-2 text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
               <Code className="w-4 h-4" /> Technical Stack
@@ -116,7 +111,7 @@ function Profile() {
             )}
           </div>
 
-          {/* Projects Card */}
+          {/* Projects */}
           <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-3xl p-6 shadow-sm">
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-xs font-black flex items-center gap-2 text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">

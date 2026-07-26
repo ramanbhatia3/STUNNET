@@ -33,11 +33,9 @@ function Landing({ toggleTheme, theme }) {
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#050505] text-gray-900 dark:text-gray-100 font-sans selection:bg-indigo-500 selection:text-white relative overflow-hidden flex flex-col">
       
-      {/* Ambient Background Glows */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none z-0"></div>
       <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-gradient-to-tr from-indigo-500/15 to-cyan-400/15 dark:from-indigo-600/15 dark:to-purple-600/15 blur-[120px] rounded-full pointer-events-none z-0"></div>
 
-      {/* Glassmorphic Navigation Bar */}
       <nav className="w-full backdrop-blur-xl bg-white/70 dark:bg-black/60 border-b border-gray-200/60 dark:border-white/10 z-50 fixed top-0 transition-all">
         <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
           <Link to="/" className="flex items-center gap-2 text-xl font-black tracking-tighter bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-400 bg-clip-text text-transparent">
@@ -72,12 +70,11 @@ function Landing({ toggleTheme, theme }) {
       {/* Hero Section */}
       <main className="flex-1 relative pt-36 pb-20 px-6 flex flex-col items-center text-center max-w-5xl mx-auto z-10 w-full">
         {user ? (
-          /* --- REMOVED ALL ANIMATION CLASSES HERE (no more circular/slide-in effects) --- */
           <div className="w-full flex flex-col items-center">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-xs font-extrabold mb-6 uppercase tracking-wider">
               <Zap className="w-3.5 h-3.5 fill-current" /> Active Session Access
             </div>
-            {/* Tuned down typography from text-7xl down to text-5xl/text-6xl */}
+            
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight mb-4 leading-none">
               Welcome back, <br />
               <span className="bg-gradient-to-r from-indigo-600 via-purple-500 to-cyan-400 bg-clip-text text-transparent">
@@ -103,7 +100,7 @@ function Landing({ toggleTheme, theme }) {
               </Link>
               <Link to="/hub/seniors" className="p-6 bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-3xl hover:border-purple-500/50 hover:-translate-y-1 transition-all group flex flex-col items-center gap-3 shadow-sm">
                 <Users className="w-8 h-8 text-purple-500 group-hover:scale-110 transition-transform" />
-                <span className="font-extrabold text-sm">Meet Seniors</span>
+                <span className="font-extrabold text-sm">Campus Network</span>
               </Link>
               <Link to="/hub/vault" className="p-6 bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-3xl hover:border-blue-500/50 hover:-translate-y-1 transition-all group flex flex-col items-center gap-3 shadow-sm">
                 <BookOpen className="w-8 h-8 text-blue-500 group-hover:scale-110 transition-transform" />
@@ -125,7 +122,6 @@ function Landing({ toggleTheme, theme }) {
               V1.0 Live Institutional Deployment
             </div>
             
-            {/* Tuned down landing typography to a sleeker text-4xl sm:text-5xl md:text-6xl */}
             <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tight mb-6 leading-[1.1]">
               The entire campus. <br />
               <span className="bg-gradient-to-r from-indigo-600 via-purple-500 to-cyan-400 bg-clip-text text-transparent">
@@ -133,7 +129,7 @@ function Landing({ toggleTheme, theme }) {
               </span>
             </h1>
             
-            <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mb-10 font-medium leading-relaxed">
+            <p className="font-medium sm:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mb-10">
               Eliminate chaotic messaging groups. Share verified academic notes, recover lost essentials, and build your digital engineering legacy on STUNNET.
             </p>
 
@@ -152,7 +148,6 @@ function Landing({ toggleTheme, theme }) {
       {/* Public Marketing Sections */}
       {!user && (
         <>
-          {/* Live Institutional Metrics */}
           <section className="py-12 border-y border-gray-200/60 dark:border-white/5 bg-white/40 dark:bg-black/20 backdrop-blur-md relative z-10">
             <div className="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
               <div>
@@ -174,7 +169,6 @@ function Landing({ toggleTheme, theme }) {
             </div>
           </section>
 
-          {/* Core Architecture Grid */}
           <section className="py-20 px-6 max-w-7xl mx-auto relative z-10 w-full">
             <div className="text-center max-w-2xl mx-auto mb-16">
               <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-3">Engineered for academic survival.</h2>
@@ -208,7 +202,6 @@ function Landing({ toggleTheme, theme }) {
             </div>
           </section>
 
-          {/* Operational Timeline / How it Works */}
           <section className="py-16 px-6 max-w-5xl mx-auto relative z-10 w-full border-t border-gray-200/60 dark:border-white/5">
             <h2 className="text-2xl sm:text-3xl font-black text-center mb-12 uppercase tracking-wide">3-Step Onboarding Workflow</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -230,7 +223,7 @@ function Landing({ toggleTheme, theme }) {
             </div>
           </section>
 
-          {/* Frequently Asked Questions (Last section before footer!) */}
+          {/* Frequently Asked Questions */}
           <section className="py-16 px-6 max-w-3xl mx-auto relative z-10 w-full mb-10">
             <div className="flex items-center justify-center gap-2 text-indigo-600 dark:text-indigo-400 font-extrabold text-xs uppercase tracking-wider mb-2">
               <HelpCircle className="w-4 h-4" /> System Knowledge Base
@@ -256,11 +249,10 @@ function Landing({ toggleTheme, theme }) {
               ))}
             </div>
           </section>
-          {/* --- COMPLETELY REMOVED THE INSTITUTIONAL ACCESS PORTAL CTA SECTION HERE --- */}
         </>
       )}
 
-      {/* Standardized Footer */}
+      {/* Footer */}
       <footer className="border-t border-gray-200/60 dark:border-white/10 py-8 relative z-10 bg-white/40 dark:bg-black/40 backdrop-blur-md mt-auto">
         <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-gray-500 dark:text-gray-400 text-xs font-semibold">
           <div className="flex items-center gap-2 font-bold text-gray-700 dark:text-gray-300">

@@ -160,7 +160,7 @@ function DashboardLayout({ toggleTheme, theme }) {
           </div>
           <div className="space-y-1">
             <Link onClick={() => setIsMobileMenuOpen(false)} to="/hub/seniors" className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold transition-all ${isActive('/seniors') ? 'bg-purple-600 text-white shadow-md shadow-purple-500/20' : 'hover:bg-gray-100 dark:hover:bg-white/5 text-gray-600 dark:text-gray-400'}`}>
-              <Users className="w-4 h-4" /> Meet Seniors
+              <Users className="w-4 h-4" /> Campus Network
             </Link>
             <Link onClick={() => setIsMobileMenuOpen(false)} to="/hub/placements" className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold transition-all ${isActive('/placements') ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/20' : 'hover:bg-gray-100 dark:hover:bg-white/5 text-gray-600 dark:text-gray-400'}`}>
               <Briefcase className="w-4 h-4" /> Placements Cell

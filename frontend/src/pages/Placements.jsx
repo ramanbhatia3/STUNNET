@@ -46,16 +46,14 @@ function Placements() {
 
   return (
     <div className="w-full space-y-6">
-      <div className="bg-gradient-to-r from-emerald-600 via-green-600 to-teal-700 rounded-3xl p-6 md:p-8 text-white shadow-lg relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="relative z-10">
-          <h1 className="text-2xl md:text-3xl font-black mb-2 flex items-center gap-3">
-            <Briefcase className="w-8 h-8" /> Placements Cell
-          </h1>
-          <p className="text-green-100 max-w-lg text-xs md:text-sm font-medium leading-relaxed">
-            Discover verified internships, full-time engineering roles, and competitive hackathons curated by campus peers and administration.
-          </p>
-        </div>
+      <div className="border-b border-gray-200/60 dark:border-white/10 pb-5">
+        <h1 className="text-xl md:text-2xl font-black text-gray-900 dark:text-white flex items-center gap-2.5 mb-1">
+          <Briefcase className="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0" /> 
+          <span>Placements Cell</span>
+        </h1>
+        <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 font-medium max-w-xl leading-relaxed">
+          Discover verified internships, full-time engineering roles, and competitive hackathons curated by campus peers and administration.
+        </p>
       </div>
 
       <form onSubmit={handlePostJob} className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-2xl p-4 md:p-5 shadow-sm space-y-3">

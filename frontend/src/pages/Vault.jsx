@@ -80,20 +80,16 @@ function Vault() {
 
   return (
     <div className="w-full space-y-6">
-      {/* Header Banner */}
-      <div className="bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-700 rounded-3xl p-6 md:p-8 text-white shadow-lg relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="relative z-10">
-          <h1 className="text-2xl md:text-3xl font-black mb-2 flex items-center gap-3">
-            <BookOpen className="w-8 h-8" /> Resource Vault
-          </h1>
-          <p className="text-blue-100 max-w-lg text-xs md:text-sm font-medium leading-relaxed">
-            Access, upload, and upvote peer-reviewed study notes, previous year examination papers, and lab manuals.
-          </p>
-        </div>
+      <div className="border-b border-gray-200/60 dark:border-white/10 pb-5">
+        <h1 className="text-xl md:text-2xl font-black text-gray-900 dark:text-white flex items-center gap-2.5 mb-1">
+          <BookOpen className="w-6 h-6 text-cyan-600 dark:text-cyan-400 shrink-0" /> 
+          <span>Resource Vault</span>
+        </h1>
+        <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 font-medium max-w-xl leading-relaxed">
+          Access, upload, and upvote peer-reviewed study notes, previous year examination papers, and lab manuals.
+        </p>
       </div>
 
-      {/* Upload Console */}
       <form onSubmit={handleUpload} className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-2xl p-4 md:p-5 shadow-sm space-y-4">
         <h3 className="font-extrabold text-sm flex items-center gap-2 text-gray-900 dark:text-gray-100 uppercase tracking-wider">
           <Upload className="w-4 h-4 text-cyan-500" /> Contribute Academic Material

@@ -50,44 +50,45 @@ function PublicProfile() {
         <ArrowLeft className="w-4 h-4" /> Back to Feed
       </Link>
 
-      {/* Hero Banner Card */}
-      <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-3xl overflow-hidden shadow-sm">
-        <div className="h-32 bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 relative">
-          <div className="absolute inset-0 bg-black/10 backdrop-blur-[2px]"></div>
-        </div>
-        <div className="px-6 pb-6 relative">
-          <div className="flex justify-between items-end -mt-12 mb-4">
+      <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-3xl p-6 shadow-sm space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
             <img 
               src={profile.profilePicture || "https://img.freepik.com/premium-vector/default-avatar-profile-icon-social-media-user-image-gray-avatar-icon-blank-profile-silhouette-vector-illustration_561158-3485.jpg"} 
               alt="Profile" 
-              className="w-24 h-24 rounded-full border-4 border-white dark:border-[#111] object-cover bg-gray-200 shadow-md" 
+              className="w-16 h-16 md:w-20 md:h-20 rounded-full border border-gray-200 dark:border-white/10 object-cover bg-gray-200 shadow-sm shrink-0" 
             />
-            <button 
-              onClick={handleFollow} 
-              className={`px-6 py-2.5 rounded-xl text-xs font-black flex items-center gap-2 transition-all shadow-sm ${
-                isFollowing 
-                  ? 'bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-white hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10 dark:hover:text-red-400 border border-gray-200 dark:border-white/10' 
-                  : 'bg-indigo-600 text-white hover:bg-indigo-700 hover:shadow-indigo-500/25 hover:-translate-y-0.5'
-              }`}
-            >
-              {isFollowing ? <><UserCheck className="w-4 h-4" /> Following</> : <><UserPlus className="w-4 h-4" /> Connect</>}
-            </button>
+            <div>
+              <h1 className="text-xl md:text-2xl font-black text-gray-900 dark:text-white mb-1">{profile.name}</h1>
+              <p className="text-xs md:text-sm text-gray-500 dark:text-gray-400 font-bold flex items-center gap-2">
+                <span>Roll No: {profile.rollNo}</span>
+                <span>•</span>
+                <span>{profile.course || "B.Tech"} {profile.branch || "CSE"}</span>
+              </p>
+            </div>
           </div>
           
-          <h1 className="text-2xl md:text-3xl font-black mb-1 text-gray-900 dark:text-white">{profile.name}</h1>
-          <p className="text-xs md:text-sm text-gray-500 dark:text-gray-400 font-bold mb-4">
-            Roll No: {profile.rollNo} • {profile.course || "B.Tech"} {profile.branch || "CSE"}
-          </p>
-          
-          <div className="flex gap-6 text-xs border-t border-gray-100 dark:border-white/5 pt-4">
-            <div className="bg-gray-50 dark:bg-white/5 px-4 py-2 rounded-xl border border-gray-200/60 dark:border-white/5">
-              <span className="font-black text-sm text-gray-900 dark:text-white mr-1.5">{profile.followers?.length || 0}</span> 
-              <span className="text-gray-500 font-bold uppercase tracking-wider text-[10px]">Followers</span>
-            </div>
-            <div className="bg-gray-50 dark:bg-white/5 px-4 py-2 rounded-xl border border-gray-200/60 dark:border-white/5">
-              <span className="font-black text-sm text-gray-900 dark:text-white mr-1.5">{profile.following?.length || 0}</span> 
-              <span className="text-gray-500 font-bold uppercase tracking-wider text-[10px]">Following</span>
-            </div>
+          <button 
+            onClick={handleFollow} 
+            className={`px-6 py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition-all shadow-sm shrink-0 ${
+              isFollowing 
+                ? 'bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-white hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10 dark:hover:text-red-400 border border-gray-200 dark:border-white/10' 
+                : 'bg-indigo-600 text-white hover:bg-indigo-700 hover:shadow-indigo-500/25 hover:-translate-y-0.5'
+            }`}
+          >
+            {isFollowing ? <><UserCheck className="w-4 h-4" /> Following</> : <><UserPlus className="w-4 h-4" /> Connect</>}
+          </button>
+        </div>
+        
+        {/* Followers & Following Counters */}
+        <div className="flex gap-4 text-xs border-t border-gray-100 dark:border-white/5 pt-4">
+          <div className="bg-gray-50 dark:bg-white/5 px-4 py-2 rounded-xl border border-gray-200/60 dark:border-white/5">
+            <span className="font-black text-sm text-gray-900 dark:text-white mr-1.5">{profile.followers?.length || 0}</span> 
+            <span className="text-gray-500 font-bold uppercase tracking-wider text-[10px]">Followers</span>
+          </div>
+          <div className="bg-gray-50 dark:bg-white/5 px-4 py-2 rounded-xl border border-gray-200/60 dark:border-white/5">
+            <span className="font-black text-sm text-gray-900 dark:text-white mr-1.5">{profile.following?.length || 0}</span> 
+            <span className="text-gray-500 font-bold uppercase tracking-wider text-[10px]">Following</span>
           </div>
         </div>
       </div>

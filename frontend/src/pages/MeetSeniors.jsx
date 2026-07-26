@@ -9,15 +9,20 @@ function MeetSeniors() {
   const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => { fetchStudents(); }, []);
+  useEffect(() => { 
+    fetchStudents(); 
+  }, []);
 
   const fetchStudents = async () => {
     try {
       const token = localStorage.getItem('token');
       const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/users`, { headers: { Authorization: `Bearer ${token}` } });
       setStudents(data);
-    } catch (error) { console.error("Error:", error); } 
-    finally { setIsLoading(false); }
+    } catch (error) { 
+      console.error("Error:", error); 
+    } finally { 
+      setIsLoading(false); 
+    }
   };
 
   const filteredGrid = students.filter(student => 
@@ -27,28 +32,32 @@ function MeetSeniors() {
 
   return (
     <div className="w-full space-y-6">
-      <div className="bg-gradient-to-r from-purple-600 via-indigo-600 to-indigo-700 rounded-3xl p-6 md:p-8 text-white shadow-lg relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="relative z-10">
-          <h1 className="text-2xl md:text-3xl font-black mb-2 flex items-center gap-3">
-            <GraduationCap className="w-8 h-8" /> Campus Network
+      
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gray-200/60 dark:border-white/10 pb-5">
+        <div>
+          <h1 className="text-xl md:text-2xl font-black text-gray-900 dark:text-white flex items-center gap-2.5 mb-1">
+            <GraduationCap className="w-6 h-6 text-indigo-600 dark:text-indigo-400 shrink-0" /> 
+            <span>Campus Network</span>
           </h1>
-          <p className="text-indigo-100 max-w-lg mb-6 text-xs md:text-sm font-medium leading-relaxed">
+          <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 font-medium max-w-xl leading-relaxed">
             Connect with batchmates, find academic project collaborators, and explore the engineering stacks of your seniors.
           </p>
-          <div className="relative max-w-md">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-            <input 
-              type="text" 
-              placeholder="Search by student name or technical skill..." 
-              value={searchQuery} 
-              onChange={(e) => setSearchQuery(e.target.value)} 
-              className="w-full bg-white/10 border border-white/20 text-white placeholder-indigo-200 rounded-2xl pl-11 pr-4 py-3 outline-none focus:bg-white/20 transition-all backdrop-blur-md text-xs font-bold" 
-            />
-          </div>
+        </div>
+        
+        {/* Search Bar */}
+        <div className="relative w-full md:w-72 shrink-0">
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <input 
+            type="text" 
+            placeholder="Search name or tech stack..." 
+            value={searchQuery} 
+            onChange={(e) => setSearchQuery(e.target.value)} 
+            className="w-full bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white placeholder-gray-400 rounded-xl pl-10 pr-4 py-2.5 outline-none focus:border-indigo-500 dark:focus:border-indigo-500 transition-all text-xs font-bold shadow-sm" 
+          />
         </div>
       </div>
 
+      {/* Directory Grid */}
       {isLoading ? (
         <Loader text="Loading directory profiles..." />
       ) : (

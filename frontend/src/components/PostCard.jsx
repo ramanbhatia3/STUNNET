@@ -24,8 +24,12 @@ function PostCard({ post, currentUserId, onLike, onComment }) {
     return 'bg-indigo-50 text-indigo-600 border-indigo-100 dark:bg-indigo-500/10 dark:border-indigo-500/20';
   };
 
+  const isLostFoundWithImage = post.type === 'lost-found' && post.images?.length > 0;
+
   return (
     <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-2xl p-4 md:p-5 shadow-sm transition-all hover:border-gray-300 dark:hover:border-white/20">
+      
+      {/* Top Author & Badge Bar */}
       <div className="flex justify-between items-start mb-3">
         <div className="flex gap-2.5 items-center">
           <img 
@@ -34,7 +38,7 @@ function PostCard({ post, currentUserId, onLike, onComment }) {
             className="w-10 h-10 rounded-full border border-gray-100 dark:border-white/10 object-cover shrink-0" 
           />
           <div>
-            <h4 className="font-bold text-sm leading-tight flex items-center gap-1.5">
+            <h4 className="font-bold text-sm leading-tight flex items-center gap-1.5 text-gray-900 dark:text-white">
               {post.author?.name || "Anonymous Student"}
               {post.type === 'announcement' && (
                 <span className="bg-purple-100 text-purple-600 dark:bg-purple-500/20 dark:text-purple-300 text-[10px] px-1.5 py-0.5 rounded font-extrabold uppercase tracking-wider">
@@ -47,25 +51,47 @@ function PostCard({ post, currentUserId, onLike, onComment }) {
             </span>
           </div>
         </div>
-        <span className={`text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider border ${getBadgeStyles()}`}>
+        <span className={`text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider border shrink-0 ${getBadgeStyles()}`}>
           {post.type === 'lost-found' ? post.itemStatus : post.type}
         </span>
       </div>
 
-      <h3 className="text-base font-black mb-1.5 text-gray-900 dark:text-white">{post.title}</h3>
-      <p className="text-sm text-gray-700 dark:text-gray-300 mb-4 whitespace-pre-wrap leading-relaxed">{post.content}</p>
+      {isLostFoundWithImage ? (
+        <div className="flex flex-col sm:flex-row gap-5 items-start mb-4 bg-gray-50/70 dark:bg-white/[0.02] p-4 rounded-2xl border border-gray-100 dark:border-white/5">
+          <div className="flex-1 min-w-0">
+            <h3 className="text-base font-black mb-1.5 text-gray-900 dark:text-white leading-snug">{post.title}</h3>
+            <p className="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap leading-relaxed">{post.content}</p>
+          </div>
 
-      {post.images?.length > 0 && (
-        <div className="grid grid-cols-2 gap-2 mb-4">
-          {post.images.map((imgUrl, i) => (
-            <img 
-              key={i} 
-              src={imgUrl.startsWith('http') ? imgUrl : `${import.meta.env.VITE_API_URL}${imgUrl}`} 
-              alt="attachment preview" 
-              className="rounded-xl object-cover w-full h-48 border border-gray-100 dark:border-white/5" 
-            />
-          ))}
+          <div className="w-full sm:w-48 md:w-56 shrink-0 bg-white dark:bg-black/40 rounded-xl p-2 border border-gray-200/60 dark:border-white/10 flex flex-col gap-2">
+            {post.images.map((imgUrl, i) => (
+              <img 
+                key={i} 
+                src={imgUrl.startsWith('http') ? imgUrl : `${import.meta.env.VITE_API_URL}${imgUrl}`} 
+                alt="lost item full view" 
+                className="w-full h-auto max-h-60 object-contain rounded-lg mx-auto" 
+              />
+            ))}
+          </div>
         </div>
+      ) : (
+        <>
+          <h3 className="text-base font-black mb-1.5 text-gray-900 dark:text-white">{post.title}</h3>
+          <p className="text-sm text-gray-700 dark:text-gray-300 mb-4 whitespace-pre-wrap leading-relaxed">{post.content}</p>
+
+          {post.images?.length > 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
+              {post.images.map((imgUrl, i) => (
+                <img 
+                  key={i} 
+                  src={imgUrl.startsWith('http') ? imgUrl : `${import.meta.env.VITE_API_URL}${imgUrl}`} 
+                  alt="attachment preview" 
+                  className="rounded-xl object-contain bg-gray-50 dark:bg-white/5 w-full max-h-72 border border-gray-100 dark:border-white/5 mx-auto" 
+                />
+              ))}
+            </div>
+          )}
+        </>
       )}
 
       <div className="flex items-center gap-6 border-t border-gray-100 dark:border-white/5 pt-3 mt-2">
