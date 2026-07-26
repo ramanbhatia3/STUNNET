@@ -9,6 +9,7 @@ import PublicProfile from './pages/PublicProfile';
 import MeetSeniors from './pages/MeetSeniors';
 import Vault from './pages/Vault';
 import Placements from './pages/Placements';
+import AdminDashboard from './pages/AdminDashboard';
 
 
 function ScrollToTop() {
@@ -47,14 +48,12 @@ function App() {
 
   return (
     <Router>
-      {/* ScrollToTop runs quietly inside the router */}
       <ScrollToTop />
       <Routes>
         {/* Public Routes */}
         <Route path="/" element={<Landing toggleTheme={toggleTheme} theme={theme} />} />
         <Route path="/login" element={<Login toggleTheme={toggleTheme} theme={theme} />} />
 
-        {/* --- Auto-Redirects for old links --- */}
         <Route path="/feed" element={<Navigate to="/hub/feed" replace />} />
         <Route path="/profile" element={<Navigate to="/hub/profile" replace />} />
 
@@ -72,6 +71,8 @@ function App() {
           <Route path="vault" element={<Vault />} />
           <Route path="seniors" element={<MeetSeniors />} />
           <Route path="placements" element={<Placements />} />
+
+          <Route path="admin" element={<AdminDashboard />} />
         </Route>
       </Routes>
     </Router>
