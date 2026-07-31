@@ -90,7 +90,7 @@ function Vault() {
         </p>
       </div>
 
-      <form onSubmit={handleUpload} className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-2xl p-4 md:p-5 shadow-sm space-y-4">
+      <form onSubmit={handleUpload} className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-sm p-4 md:p-5 shadow-sm space-y-4">
         <h3 className="font-extrabold text-sm flex items-center gap-2 text-gray-900 dark:text-gray-100 uppercase tracking-wider">
           <Upload className="w-4 h-4 text-cyan-500" /> Contribute Academic Material
         </h3>
@@ -101,7 +101,7 @@ function Vault() {
             placeholder="Title (e.g. OOPS Unit 1 Notes)" 
             value={title} 
             onChange={(e) => setTitle(e.target.value)} 
-            className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-cyan-500 dark:text-white" 
+            className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-sm px-4 py-2.5 text-xs font-bold outline-none focus:border-cyan-500 dark:text-white" 
             required 
           />
           <input 
@@ -109,20 +109,20 @@ function Vault() {
             placeholder="Subject Name" 
             value={subject} 
             onChange={(e) => setSubject(e.target.value)} 
-            className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-xs font-bold outline-none focus:border-cyan-500 dark:text-white" 
+            className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-sm px-4 py-2.5 text-xs font-bold outline-none focus:border-cyan-500 dark:text-white" 
             required 
           />
           <select 
             value={semester} 
             onChange={(e) => setSemester(e.target.value)} 
-            className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-xs outline-none font-bold dark:text-white"
+            className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-sm px-4 py-2.5 text-xs outline-none font-bold dark:text-white"
           >
             {[1,2,3,4,5,6,7,8].map(sem => <option key={sem} value={sem}>Semester {sem}</option>)}
           </select>
           <select 
             value={branch} 
             onChange={(e) => setBranch(e.target.value)} 
-            className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-xs outline-none font-bold dark:text-white"
+            className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-sm px-4 py-2.5 text-xs outline-none font-bold dark:text-white"
           >
             <option value="CSE">CSE</option> 
             <option value="ECE">ECE</option> 
@@ -137,7 +137,7 @@ function Vault() {
             <button 
               type="button" 
               onClick={() => fileInputRef.current.click()} 
-              className="whitespace-nowrap px-4 py-2 bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/20 text-cyan-600 dark:text-cyan-400 font-extrabold text-xs rounded-xl hover:bg-cyan-100 transition-colors"
+              className="whitespace-nowrap px-4 py-2 bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/20 text-cyan-600 dark:text-cyan-400 font-extrabold text-xs rounded-sm cursor-pointer hover:bg-cyan-100 transition-colors"
             >
               Choose Document
             </button>
@@ -150,7 +150,7 @@ function Vault() {
           <button 
             type="submit" 
             disabled={isUploading} 
-            className="w-full md:w-auto px-6 py-2.5 bg-cyan-600 hover:bg-cyan-700 disabled:bg-cyan-400 text-white font-black text-xs rounded-xl transition-all shadow-sm hover:-translate-y-0.5 flex items-center justify-center gap-2"
+            className="w-full md:w-auto px-6 py-2.5 bg-cyan-600 hover:bg-cyan-700 disabled:bg-cyan-400 text-white font-black text-xs rounded-sm cursor-pointer transition-all shadow-sm hover:-translate-y-0.5 flex items-center justify-center gap-2"
           >
             {isUploading ? <><Loader2 className="w-4 h-4 animate-spin"/> Uploading...</> : 'Publish Resource'}
           </button>
@@ -172,7 +172,7 @@ function Vault() {
               />
             ))
           ) : (
-            <div className="col-span-1 sm:col-span-2 text-center py-12 text-xs font-bold text-gray-400 uppercase tracking-wider bg-white dark:bg-[#111] rounded-2xl border border-gray-200 dark:border-white/10">
+            <div className="col-span-1 sm:col-span-2 text-center py-12 text-xs font-bold text-gray-400 uppercase tracking-wider bg-white dark:bg-[#111] rounded-sm border border-gray-200 dark:border-white/10">
               No study materials have been uploaded for this filter yet.
             </div>
           )}

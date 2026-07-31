@@ -27,7 +27,7 @@ function PostCard({ post, currentUserId, onLike, onComment }) {
   const isLostFoundWithImage = post.type === 'lost-found' && post.images?.length > 0;
 
   return (
-    <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-2xl p-4 md:p-5 shadow-sm transition-all hover:border-gray-300 dark:hover:border-white/20">
+    <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-sm p-4 md:p-5 shadow-sm transition-all hover:border-gray-300 dark:hover:border-white/20">
       
       {/* Top Author & Badge Bar */}
       <div className="flex justify-between items-start mb-3">
@@ -41,7 +41,7 @@ function PostCard({ post, currentUserId, onLike, onComment }) {
             <h4 className="font-bold text-sm leading-tight flex items-center gap-1.5 text-gray-900 dark:text-white">
               {post.author?.name || "Anonymous Student"}
               {post.type === 'announcement' && (
-                <span className="bg-purple-100 text-purple-600 dark:bg-purple-500/20 dark:text-purple-300 text-[10px] px-1.5 py-0.5 rounded font-extrabold uppercase tracking-wider">
+                <span className="bg-purple-100 text-purple-600 dark:bg-purple-500/20 dark:text-purple-300 text-[10px] px-1.5 py-0.5 rounded-sm font-extrabold uppercase tracking-wider">
                   Admin
                 </span>
               )}
@@ -51,25 +51,25 @@ function PostCard({ post, currentUserId, onLike, onComment }) {
             </span>
           </div>
         </div>
-        <span className={`text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider border shrink-0 ${getBadgeStyles()}`}>
+        <span className={`text-[10px] font-extrabold px-2.5 py-1 rounded-sm uppercase tracking-wider border shrink-0 ${getBadgeStyles()}`}>
           {post.type === 'lost-found' ? post.itemStatus : post.type}
         </span>
       </div>
 
       {isLostFoundWithImage ? (
-        <div className="flex flex-col sm:flex-row gap-5 items-start mb-4 bg-gray-50/70 dark:bg-white/[0.02] p-4 rounded-2xl border border-gray-100 dark:border-white/5">
+        <div className="flex flex-col sm:flex-row gap-5 items-start mb-4">
           <div className="flex-1 min-w-0">
             <h3 className="text-base font-black mb-1.5 text-gray-900 dark:text-white leading-snug">{post.title}</h3>
             <p className="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap leading-relaxed">{post.content}</p>
           </div>
 
-          <div className="w-full sm:w-48 md:w-56 shrink-0 bg-white dark:bg-black/40 rounded-xl p-2 border border-gray-200/60 dark:border-white/10 flex flex-col gap-2">
+          <div>
             {post.images.map((imgUrl, i) => (
               <img 
                 key={i} 
                 src={imgUrl.startsWith('http') ? imgUrl : `${import.meta.env.VITE_API_URL}${imgUrl}`} 
                 alt="lost item full view" 
-                className="w-full h-auto max-h-60 object-contain rounded-lg mx-auto" 
+                className="w-full h-auto max-h-60 object-contain rounded-sm mx-auto" 
               />
             ))}
           </div>
@@ -86,7 +86,7 @@ function PostCard({ post, currentUserId, onLike, onComment }) {
                   key={i} 
                   src={imgUrl.startsWith('http') ? imgUrl : `${import.meta.env.VITE_API_URL}${imgUrl}`} 
                   alt="attachment preview" 
-                  className="rounded-xl object-contain bg-gray-50 dark:bg-white/5 w-full max-h-72 border border-gray-100 dark:border-white/5 mx-auto" 
+                  className="rounded-sm object-contain bg-gray-50 dark:bg-white/5 w-full max-h-72 border border-gray-100 dark:border-white/5 mx-auto" 
                 />
               ))}
             </div>
@@ -118,7 +118,7 @@ function PostCard({ post, currentUserId, onLike, onComment }) {
                 alt="avatar" 
                 className="w-7 h-7 rounded-full object-cover shrink-0 border border-gray-200 dark:border-white/10" 
               />
-              <div className="bg-gray-50 dark:bg-white/5 px-3.5 py-2 rounded-2xl rounded-tl-none flex-1">
+              <div className="bg-gray-50 dark:bg-white/5 px-3.5 py-2 rounded-lg rounded-tl-none flex-1">
                 <span className="font-bold text-xs block mb-0.5 text-gray-900 dark:text-gray-200">{comment.user?.name || "Student"}</span>
                 <span className="text-xs text-gray-700 dark:text-gray-300 leading-normal">{comment.text}</span>
               </div>
@@ -131,11 +131,11 @@ function PostCard({ post, currentUserId, onLike, onComment }) {
               value={replyText} 
               onChange={(e) => setReplyText(e.target.value)} 
               onKeyDown={(e) => e.key === 'Enter' && handleCommentSubmit()} 
-              className="flex-grow bg-gray-100 dark:bg-white/5 border border-transparent focus:border-indigo-500 dark:focus:border-indigo-500 px-3.5 py-2 rounded-xl text-xs outline-none transition-all text-gray-900 dark:text-white placeholder-gray-400" 
+              className="flex-grow bg-gray-100 dark:bg-white/5 border border-transparent focus:border-indigo-500 dark:focus:border-indigo-500 px-3.5 py-2 rounded-sm text-xs outline-none transition-all text-gray-900 dark:text-white placeholder-gray-400" 
             />
             <button 
               onClick={handleCommentSubmit} 
-              className="p-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl transition-all shrink-0 shadow-sm"
+              className="p-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full cursor-pointer transition-all shrink-0 shadow-sm"
             >
               <Send className="w-3.5 h-3.5" />
             </button>

@@ -3,7 +3,7 @@ import { MapPin, Code, ChevronRight } from 'lucide-react';
 
 function StudentCard({ student }) {
   return (
-    <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between h-full group">
+    <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-sm p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between h-full group">
       <div>
         <div className="flex items-start gap-4 mb-4">
           <img 
@@ -29,7 +29,7 @@ function StudentCard({ student }) {
           <div className="flex flex-wrap gap-1.5">
             {student.techStack?.length > 0 ? (
               student.techStack.slice(0, 4).map((tech, i) => (
-                <span key={i} className="px-2.5 py-1 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/5 rounded-lg text-[11px] font-bold text-gray-700 dark:text-gray-300">
+                <span key={i} className="px-2.5 py-1 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/5 rounded-sm text-[11px] font-bold text-gray-700 dark:text-gray-300">
                   {tech}
                 </span>
               ))
@@ -37,7 +37,7 @@ function StudentCard({ student }) {
               <span className="text-xs text-gray-400 italic">No stack listed</span>
             )}
             {student.techStack?.length > 4 && (
-              <span className="px-2 py-1 bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 rounded-lg text-[11px] font-bold text-indigo-600 dark:text-indigo-400">
+              <span className="px-2 py-1 bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 rounded-sm text-[11px] font-bold text-indigo-600 dark:text-indigo-400">
                 +{student.techStack.length - 4}
               </span>
             )}
@@ -47,7 +47,7 @@ function StudentCard({ student }) {
 
       <Link 
         to={`/hub/student/${student._id}`} 
-        className="w-full py-2.5 bg-gray-50 dark:bg-white/5 hover:bg-indigo-600 dark:hover:bg-indigo-600 text-gray-700 dark:text-gray-300 hover:text-white dark:hover:text-white rounded-xl text-xs font-extrabold flex justify-center items-center gap-1 transition-all border border-transparent hover:shadow-md"
+        className="w-full py-2.5 bg-gray-50 dark:bg-white/5 hover:bg-indigo-600 dark:hover:bg-indigo-600 text-gray-700 dark:text-gray-300 hover:text-white dark:hover:text-white rounded-sm  text-xs font-extrabold flex justify-center items-center gap-1 transition-all border border-transparent hover:shadow-md"
       >
         <span>View Full Profile</span>
         <ChevronRight className="w-4 h-4" />

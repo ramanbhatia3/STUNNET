@@ -10,7 +10,7 @@ function JobCard({ job }) {
   };
 
   return (
-    <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-2xl p-5 shadow-sm hover:border-gray-300 dark:hover:border-white/20 transition-all flex flex-col justify-between">
+    <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-sm p-5 shadow-sm hover:border-gray-300 dark:hover:border-white/20 transition-all flex flex-col justify-between">
       <div>
         <div className="flex justify-between items-start gap-4 mb-2">
           <div>
@@ -20,7 +20,7 @@ function JobCard({ job }) {
               <span>{job.company}</span>
             </div>
           </div>
-          <span className={`text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider border shrink-0 ${getBadgeStyle(job.roleType)}`}>
+          <span className={`text-[10px] font-extrabold px-3 py-1 rounded-sm uppercase tracking-wider border shrink-0 ${getBadgeStyle(job.roleType)}`}>
             {job.roleType}
           </span>
         </div>
@@ -43,7 +43,7 @@ function JobCard({ job }) {
           href={job.applyLink} 
           target="_blank" 
           rel="noreferrer" 
-          className="flex items-center gap-1.5 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-black text-xs font-extrabold rounded-xl hover:bg-indigo-600 dark:hover:bg-indigo-400 dark:hover:text-white transition-all shadow-sm shrink-0"
+          className="flex items-center gap-1.5 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-black text-xs font-extrabold rounded-sm hover:bg-indigo-600 dark:hover:bg-indigo-400 dark:hover:text-white transition-all shadow-sm shrink-0"
         >
           <span>Apply Now</span>
           <ExternalLink className="w-3.5 h-3.5" />

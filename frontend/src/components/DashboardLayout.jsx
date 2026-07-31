@@ -65,7 +65,7 @@ function DashboardLayout({ toggleTheme, theme }) {
           <div className="flex items-center gap-3">
             <button 
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} 
-              className="md:hidden p-2 -ml-2 rounded-xl hover:bg-gray-100 dark:hover:bg-white/10 text-gray-600 dark:text-gray-300 transition-colors"
+              className="md:hidden p-2 -ml-2 rounded-sm hover:bg-gray-100 dark:hover:bg-white/10 text-gray-600 dark:text-gray-300 transition-colors"
             >
               {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -147,14 +147,14 @@ function DashboardLayout({ toggleTheme, theme }) {
             Campus Hub
           </div>
           <div className="space-y-1">
-            <Link onClick={() => setIsMobileMenuOpen(false)} to="/hub/feed" className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold transition-all ${isActive('/feed') ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20' : 'hover:bg-gray-100 dark:hover:bg-white/5 text-gray-600 dark:text-gray-400'}`}>
+            <Link onClick={() => setIsMobileMenuOpen(false)} to="/hub/feed" className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-xs font-extrabold transition-all ${isActive('/feed') ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20' : 'hover:bg-gray-100 dark:hover:bg-white/5 text-gray-600 dark:text-gray-400'}`}>
               <Home className="w-4 h-4" /> The Feed
             </Link>
-            <Link onClick={() => setIsMobileMenuOpen(false)} to="/hub/vault" className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold transition-all ${isActive('/vault') ? 'bg-cyan-600 text-white shadow-md shadow-cyan-500/20' : 'hover:bg-gray-100 dark:hover:bg-white/5 text-gray-600 dark:text-gray-400'}`}>
+            <Link onClick={() => setIsMobileMenuOpen(false)} to="/hub/vault" className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-xs font-extrabold transition-all ${isActive('/vault') ? 'bg-cyan-600 text-white shadow-md shadow-cyan-500/20' : 'hover:bg-gray-100 dark:hover:bg-white/5 text-gray-600 dark:text-gray-400'}`}>
               <BookOpen className="w-4 h-4" /> Resource Vault
             </Link>
             {user.role === 'admin' && (
-              <Link onClick={() => setIsMobileMenuOpen(false)} to="/hub/admin" className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold transition-all ${isActive('/admin') ? 'bg-purple-600 text-white shadow-md shadow-purple-500/20' : 'hover:bg-purple-50 dark:hover:bg-purple-500/10 text-purple-600 dark:text-purple-400'}`}>
+              <Link onClick={() => setIsMobileMenuOpen(false)} to="/hub/admin" className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-xs font-extrabold transition-all ${isActive('/admin') ? 'bg-purple-600 text-white shadow-md shadow-purple-500/20' : 'hover:bg-purple-50 dark:hover:bg-purple-500/10 text-purple-600 dark:text-purple-400'}`}>
                 <ShieldAlert className="w-4 h-4" /> Admin Console
               </Link>
             )}
@@ -164,10 +164,10 @@ function DashboardLayout({ toggleTheme, theme }) {
             Network & Career
           </div>
           <div className="space-y-1">
-            <Link onClick={() => setIsMobileMenuOpen(false)} to="/hub/seniors" className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold transition-all ${isActive('/seniors') ? 'bg-purple-600 text-white shadow-md shadow-purple-500/20' : 'hover:bg-gray-100 dark:hover:bg-white/5 text-gray-600 dark:text-gray-400'}`}>
+            <Link onClick={() => setIsMobileMenuOpen(false)} to="/hub/seniors" className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-xs font-extrabold transition-all ${isActive('/seniors') ? 'bg-purple-600 text-white shadow-md shadow-purple-500/20' : 'hover:bg-gray-100 dark:hover:bg-white/5 text-gray-600 dark:text-gray-400'}`}>
               <Users className="w-4 h-4" /> Campus Network
             </Link>
-            <Link onClick={() => setIsMobileMenuOpen(false)} to="/hub/placements" className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold transition-all ${isActive('/placements') ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/20' : 'hover:bg-gray-100 dark:hover:bg-white/5 text-gray-600 dark:text-gray-400'}`}>
+            <Link onClick={() => setIsMobileMenuOpen(false)} to="/hub/placements" className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-xs font-extrabold transition-all ${isActive('/placements') ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/20' : 'hover:bg-gray-100 dark:hover:bg-white/5 text-gray-600 dark:text-gray-400'}`}>
               <Briefcase className="w-4 h-4" /> Placements Cell
             </Link>
           </div>
@@ -176,7 +176,7 @@ function DashboardLayout({ toggleTheme, theme }) {
             User Settings
           </div>
           <div className="space-y-1">
-            <Link onClick={() => setIsMobileMenuOpen(false)} to="/hub/profile" className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold transition-all ${isActive('/profile') ? 'bg-pink-600 text-white shadow-md shadow-pink-500/20' : 'hover:bg-gray-100 dark:hover:bg-white/5 text-gray-600 dark:text-gray-400'}`}>
+            <Link onClick={() => setIsMobileMenuOpen(false)} to="/hub/profile" className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-xs font-extrabold transition-all ${isActive('/profile') ? 'bg-pink-600 text-white shadow-md shadow-pink-500/20' : 'hover:bg-gray-100 dark:hover:bg-white/5 text-gray-600 dark:text-gray-400'}`}>
               <UserIcon className="w-4 h-4" /> My Profile
             </Link>
           </div>

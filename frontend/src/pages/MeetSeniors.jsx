@@ -52,7 +52,7 @@ function MeetSeniors() {
             placeholder="Search name or tech stack..." 
             value={searchQuery} 
             onChange={(e) => setSearchQuery(e.target.value)} 
-            className="w-full bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white placeholder-gray-400 rounded-xl pl-10 pr-4 py-2.5 outline-none focus:border-indigo-500 dark:focus:border-indigo-500 transition-all text-xs font-bold shadow-sm" 
+            className="w-full bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white placeholder-gray-400 rounded-sm pl-10 pr-4 py-2.5 outline-none focus:border-indigo-500 dark:focus:border-indigo-500 transition-all text-xs font-bold shadow-sm" 
           />
         </div>
       </div>
@@ -67,7 +67,7 @@ function MeetSeniors() {
               <StudentCard key={student._id} student={student} />
             ))
           ) : (
-            <div className="col-span-1 md:col-span-2 text-center py-12 text-xs font-bold text-gray-400 uppercase tracking-wider bg-white dark:bg-[#111] rounded-2xl border border-gray-200 dark:border-white/10">
+            <div className="col-span-1 md:col-span-2 text-center py-12 text-xs font-bold text-gray-400 uppercase tracking-wider bg-white dark:bg-[#111] rounded-sm border border-gray-200 dark:border-white/10">
               No student profiles match your search parameter.
             </div>
           )}

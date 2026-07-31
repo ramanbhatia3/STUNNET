@@ -101,7 +101,7 @@ function Feed() {
           <button 
             key={tab}
             onClick={() => setActiveTab(tab)} 
-            className={`px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap transition-all uppercase tracking-wider ${activeTab === tab ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 text-gray-500 hover:bg-gray-50 dark:hover:bg-white/5'}`}
+            className={`px-4 py-2 rounded-sm text-xs font-extrabold whitespace-nowrap transition-all uppercase tracking-wider ${activeTab === tab ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 text-gray-500 hover:bg-gray-50 dark:hover:bg-white/5'}`}
           >
             {tab === 'all' ? 'All Activity' : tab === 'announcement' ? 'Announcements' : tab === 'blog' ? 'Student Blogs' : 'Lost & Found'}
           </button>
@@ -110,18 +110,18 @@ function Feed() {
 
       {/* Post Submission Console */}
       {user.role === 'admin' || activeTab !== 'announcement' ? (
-        <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-2xl p-4 shadow-sm">
+        <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-sm p-4 shadow-sm">
           {(activeTab === 'all' || postType === 'lost-found') && (
             <div className="flex flex-wrap gap-3 items-center mb-3">
               {activeTab === 'all' && (
-                <select value={postType} onChange={(e) => setPostType(e.target.value)} className="bg-gray-50 dark:bg-white/5 text-xs font-extrabold px-3 py-1.5 rounded-xl outline-none text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-white/10">
+                <select value={postType} onChange={(e) => setPostType(e.target.value)} className="bg-gray-50 dark:bg-white/5 text-xs font-extrabold px-3 py-1.5 rounded-sm outline-none text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-white/10">
                   <option value="blog">Student Blog</option>
                   <option value="lost-found">Lost & Found</option>
                   {user.role === 'admin' && <option value="announcement">Announcement</option>}
                 </select>
               )}
               {postType === 'lost-found' && (
-                <select value={itemStatus} onChange={(e) => setItemStatus(e.target.value)} className="bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 text-xs font-extrabold px-3 py-1.5 rounded-xl outline-none border border-pink-100 dark:border-pink-500/20">
+                <select value={itemStatus} onChange={(e) => setItemStatus(e.target.value)} className="bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 text-xs font-extrabold px-3 py-1.5 rounded-md outline-none border border-pink-100 dark:border-pink-500/20">
                   <option value="lost">Lost Item</option>
                   <option value="found">Found Item</option>
                 </select>
@@ -129,12 +129,12 @@ function Feed() {
             </div>
           )}
           <input type="text" placeholder={postType === 'lost-found' ? "What did you lose or find?" : "Post Title..."} value={title} onChange={(e) => setTitle(e.target.value)} className="w-full bg-transparent border-none text-base font-black mb-1 outline-none placeholder-gray-400 text-gray-900 dark:text-white" />
-          <textarea placeholder={postType === 'lost-found' ? "Describe the item and where you last saw it..." : "Write something..."} value={content} onChange={(e) => setContent(e.target.value)} rows="2" className="w-full bg-transparent border-none text-sm outline-none placeholder-gray-500 resize-none text-gray-700 dark:text-gray-300" />
+          <textarea placeholder={postType === 'lost-found' ? "Describe the item and where you last saw it..." : "Write something..."} value={content} onChange={(e) => setContent(e.target.value)} rows="7" className="w-full bg-transparent border-none text-sm outline-none placeholder-gray-500 resize-none text-gray-700 dark:text-gray-300" />
           
           {images.length > 0 && (
             <div className="flex gap-2 my-2 overflow-x-auto">
               {Array.from(images).map((file, i) => (
-                <div key={i} className="relative w-16 h-16 shrink-0 rounded-xl overflow-hidden border border-gray-200 dark:border-white/10">
+                <div key={i} className="relative w-16 h-16 shrink-0 rounded-sm overflow-hidden border border-gray-200 dark:border-white/10">
                   <img src={URL.createObjectURL(file)} alt="preview" className="object-cover w-full h-full" />
                 </div>
               ))}
@@ -143,16 +143,16 @@ function Feed() {
 
           <div className="mt-2 pt-3 border-t border-gray-100 dark:border-white/5 flex flex-wrap justify-between items-center gap-2">
             <input type="file" multiple accept="image/*" ref={fileInputRef} onChange={(e) => setImages(e.target.files)} className="hidden" />
-            <button onClick={() => fileInputRef.current.click()} className="flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-indigo-500 transition-colors">
+            <button onClick={() => fileInputRef.current.click()} className="flex items-center gap-1.5 text-xs font-bold text-gray-500 cursor-pointer hover:text-indigo-500 transition-colors">
               <ImageIcon className="w-4 h-4" /> Attach Image
             </button>
-            <button onClick={handleCreatePost} disabled={isPosting} className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white rounded-xl font-extrabold text-xs transition-all flex items-center gap-2 shadow-sm">
+            <button onClick={handleCreatePost} disabled={isPosting} className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white rounded-sm cursor-pointer font-extrabold text-xs transition-all flex items-center gap-2 shadow-sm">
               {isPosting ? <><Loader2 className="w-3.5 h-3.5 animate-spin" /> Posting...</> : 'Publish Post'}
             </button>
           </div>
         </div>
       ) : (
-         <div className="bg-purple-50 dark:bg-purple-500/10 border border-purple-100 dark:border-purple-500/20 text-purple-600 dark:text-purple-300 p-4 rounded-2xl text-xs font-extrabold flex items-center gap-2 uppercase tracking-wider">
+         <div className="bg-purple-50 dark:bg-purple-500/10 border border-purple-100 dark:border-purple-500/20 text-purple-600 dark:text-purple-300 p-4 rounded-sm text-xs font-extrabold flex items-center gap-2 uppercase tracking-wider">
            <Megaphone className="w-4 h-4"/> Only Administrators can broadcast university announcements.
          </div>
       )}
@@ -163,7 +163,7 @@ function Feed() {
       ) : (
         <div className="space-y-4">
           {posts.length === 0 ? (
-            <div className="text-center py-12 text-xs font-bold text-gray-400 uppercase tracking-wider bg-white dark:bg-[#111] rounded-2xl border border-gray-200 dark:border-white/10">
+            <div className="text-center py-12 text-xs font-bold text-gray-400 uppercase tracking-wider bg-white dark:bg-[#111] rounded-sm border border-gray-200 dark:border-white/10">
               No activity recorded in this module yet.
             </div>
           ) : (
