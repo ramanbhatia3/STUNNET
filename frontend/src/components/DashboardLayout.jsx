@@ -56,10 +56,10 @@ function DashboardLayout({ toggleTheme, theme }) {
   if (!user) return null;
 
   return (
-    <div className="w-full relative flex flex-col flex-1">
+    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#050505] text-gray-900 dark:text-gray-100 font-sans selection:bg-indigo-500 selection:text-white relative w-full">
       
-      <nav className="fixed top-0 w-[90%] left-1/2 -translate-x-1/2 backdrop-blur-xl bg-white/80 dark:bg-black/80 border-b border-gray-200/80 dark:border-white/10 z-50 h-16 flex items-center transition-all">
-        <div className="w-full px-4 md:px-6 flex justify-between items-center gap-4">
+      <nav className="fixed top-0 w-full backdrop-blur-xl bg-white/80 dark:bg-black/80 border-b border-gray-200/80 dark:border-white/10 z-50 h-16 flex items-center transition-all">
+        <div className="w-[90%] max-w-7xl mx-auto px-4 md:px-6 flex justify-between items-center gap-4">
           
           <div className="flex items-center gap-3">
             <button 
@@ -132,7 +132,7 @@ function DashboardLayout({ toggleTheme, theme }) {
         </div>
       </nav>
 
-      <div className="w-full pt-20 md:pt-24 pb-12 flex flex-col md:flex-row gap-8 items-start relative">
+      <div className="w-[90%] max-w-7xl mx-auto pt-20 md:pt-24 pb-12 flex flex-col md:flex-row gap-8 items-start relative">
         
         {/* Mobile Navigation Backdrop */}
         {isMobileMenuOpen && (

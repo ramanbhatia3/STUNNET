@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, Loader2, UserPlus, KeyRound, X, CheckCircle2, AlertCircle } from "lucide-react";
 import axios from "axios";
 
@@ -115,7 +115,7 @@ function Login() {
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none z-0"></div>
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-tr from-indigo-500/15 to-purple-600/15 blur-[120px] rounded-full pointer-events-none z-0"></div>
 
-      <main className="flex-1 flex items-center justify-center py-20 relative z-10">
+      <main className="flex-1 flex items-center justify-center py-20 relative z-10 w-[90%] max-w-7xl mx-auto">
         <div className="w-full max-w-md bg-white/80 dark:bg-[#111]/80 border border-gray-200 dark:border-white/10 rounded-[2.5rem] p-8 sm:p-10 shadow-2xl relative backdrop-blur-2xl">
           <h2 className="text-3xl font-black mb-2 text-gray-900 dark:text-white tracking-tight">Institutional Login</h2>
           <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-8 font-medium">
@@ -326,6 +326,19 @@ function Login() {
           </div>
         </div>
       )}
+
+      <footer className="w-full border-t border-gray-200/60 dark:border-white/10 py-6 relative z-10 bg-white/40 dark:bg-black/40 backdrop-blur-md mt-auto">
+        <div className="w-[90%] max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-gray-500 dark:text-gray-400 text-xs font-semibold">
+          <div className="flex items-center gap-2 font-bold text-gray-700 dark:text-gray-300">
+            <img src="/stunnet.png" alt="STUNNET" className="w-4 h-4 object-contain" />
+            <span>STUNNET Campus Operating System © 2026</span>
+          </div>
+          <div className="flex gap-6">
+            <Link to="/" className="hover:text-indigo-500 transition-colors">Home Portal</Link>
+            <a href="#" className="hover:text-indigo-500 transition-colors">Admin Contact</a>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

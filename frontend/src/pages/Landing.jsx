@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, Search, Megaphone, Users, Briefcase, PenSquare, Zap, HelpCircle, ChevronDown, Hexagon } from 'lucide-react';
+import { BookOpen, Search, Megaphone, Users, Briefcase, PenSquare, Zap, HelpCircle, ChevronDown } from 'lucide-react';
 
 function Landing() {
   const [user, setUser] = useState(null);
@@ -29,7 +29,7 @@ function Landing() {
       <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-gradient-to-tr from-indigo-500/15 to-cyan-400/15 dark:from-indigo-600/15 dark:to-purple-600/15 blur-[120px] rounded-full pointer-events-none z-0"></div>
 
       {/* Hero Section */}
-      <main className="relative pt-36 pb-20 flex flex-col items-center text-center w-full z-10">
+      <main className="relative pt-36 pb-20 flex flex-col items-center text-center w-[90%] max-w-7xl mx-auto z-10">
         {user ? (
           <div className="w-full flex flex-col items-center">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-xs font-extrabold mb-6 uppercase tracking-wider">
@@ -109,8 +109,8 @@ function Landing() {
       {/* Public Marketing Sections */}
       {!user && (
         <>
-          <section className="py-12 border-y border-gray-200/60 dark:border-white/5 bg-white/40 dark:bg-black/20 backdrop-blur-md relative z-10">
-            <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <section className="py-12 border-y border-gray-200/60 dark:border-white/5 bg-white/40 dark:bg-black/20 backdrop-blur-md relative z-10 w-full">
+            <div className="w-[90%] max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
               <div>
                 <div className="text-3xl sm:text-4xl font-black text-indigo-600 dark:text-indigo-400">500+</div>
                 <div className="text-xs font-bold text-gray-500 uppercase tracking-wider mt-1">Study Modules Shared</div>
@@ -130,7 +130,7 @@ function Landing() {
             </div>
           </section>
 
-          <section className="py-20 relative z-10 w-full">
+          <section className="py-20 relative z-10 w-[90%] max-w-7xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-16">
               <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-3">Engineered for academic survival.</h2>
               <p className="text-base text-gray-600 dark:text-gray-400 font-medium">Built by computer science students to solve real-world institutional communication bottlenecks.</p>
@@ -163,7 +163,7 @@ function Landing() {
             </div>
           </section>
 
-          <section className="py-16 relative z-10 w-full border-t border-gray-200/60 dark:border-white/5">
+          <section className="py-16 relative z-10 w-[90%] max-w-7xl mx-auto border-t border-gray-200/60 dark:border-white/5">
             <h2 className="text-2xl sm:text-3xl font-black text-center mb-12 uppercase tracking-wide">3-Step Onboarding Workflow</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="flex flex-col items-center text-center">
@@ -185,7 +185,7 @@ function Landing() {
           </section>
 
           {/* Frequently Asked Questions */}
-          <section className="py-16 relative z-10 w-full mb-10">
+          <section className="py-16 relative z-10 w-[90%] max-w-7xl mx-auto mb-10">
             <div className="flex items-center justify-center gap-2 text-indigo-600 dark:text-indigo-400 font-extrabold text-xs uppercase tracking-wider mb-2">
               <HelpCircle className="w-4 h-4" /> System Knowledge Base
             </div>
@@ -212,10 +212,8 @@ function Landing() {
           </section>
         </>
       )}
-
-      {/* Footer */}
-      <footer className="border-t border-gray-200/60 dark:border-white/10 py-8 relative z-10 bg-white/40 dark:bg-black/40 backdrop-blur-md mt-auto">
-        <div className="w-full flex flex-col sm:flex-row justify-between items-center gap-4 text-gray-500 dark:text-gray-400 text-xs font-semibold">
+      <footer className="w-full border-t border-gray-200/60 dark:border-white/10 py-8 relative z-10 bg-white/40 dark:bg-black/40 backdrop-blur-md mt-auto">
+        <div className="w-[90%] max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-gray-500 dark:text-gray-400 text-xs font-semibold">
           <div className="flex items-center gap-2 font-bold text-gray-700 dark:text-gray-300">
             <img src="/stunnet.png" alt="STUNNET" className="w-4 h-4 object-contain" />
             <span>STUNNET Campus Operating System © 2026</span>

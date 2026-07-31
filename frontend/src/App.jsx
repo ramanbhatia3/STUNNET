@@ -26,6 +26,7 @@ function ScrollToTop() {
   return null;
 }
 
+// Protective Route Wrapper
 const ProtectedRoute = ({ children }) => {
   const userInfo = localStorage.getItem('userInfo');
   return userInfo ? children : <Navigate to="/login" />;
@@ -47,7 +48,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#050505] text-gray-900 dark:text-gray-100 font-sans selection:bg-indigo-500 selection:text-white flex flex-col">
-      <div className="w-[90%] mx-auto flex flex-col flex-1 relative">
+      <div className="flex flex-col flex-1 relative w-full">
         <Router>
           <ScrollToTop />
           <Navbar toggleTheme={toggleTheme} theme={theme} />

@@ -22,8 +22,8 @@ function Navbar({ toggleTheme, theme }) {
   if (location.pathname.startsWith('/hub')) return null;
 
   return (
-    <nav className="fixed top-0 w-[90%] left-1/2 -translate-x-1/2 backdrop-blur-xl bg-white/70 dark:bg-black/60 border-b border-gray-200/60 dark:border-white/10 z-50 transition-all">
-      <div className="w-full px-4 sm:px-6 py-4 flex justify-between items-center">
+    <nav className="fixed top-0 w-full backdrop-blur-xl bg-white/70 dark:bg-black/60 border-b border-gray-200/60 dark:border-white/10 z-50 transition-all">
+      <div className="w-[90%] max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
         <Link to="/" className="flex items-center gap-2 text-xl font-black tracking-tighter bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-400 bg-clip-text text-transparent">
           <img src="/stunnet.png" alt="STUNNET Logo" className="w-6 h-6 object-contain" />
           <span>STUNNET</span>
