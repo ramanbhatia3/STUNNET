@@ -1,18 +1,16 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { Hexagon, Sun, Moon, ArrowRight, Loader2, UserPlus, KeyRound, X, CheckCircle2, AlertCircle } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { ArrowRight, Loader2, UserPlus, KeyRound, X, CheckCircle2, AlertCircle } from "lucide-react";
 import axios from "axios";
 
-function Login({ toggleTheme, theme }) {
-  // --- MAIN LOGIN STATE ---
+function Login() {
   const [rollNo, setRollNo] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
 
-  // --- MODAL & REQUEST STATE ---
-  const [activeModal, setActiveModal] = useState("none"); // 'none' | 'account' | 'reset'
+  const [activeModal, setActiveModal] = useState("none");
   const [reqRollNo, setReqRollNo] = useState("");
   const [reqName, setReqName] = useState("");
   const [reqCourse, setReqCourse] = useState("B.Tech");
@@ -24,7 +22,6 @@ function Login({ toggleTheme, theme }) {
   const [modalSuccess, setModalSuccess] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // --- HANDLERS ---
   const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
@@ -110,42 +107,15 @@ function Login({ toggleTheme, theme }) {
     }
   };
 
-  
   const reqReqRollNo = (val) => val.trim();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9FA] dark:bg-[#050505] text-gray-900 dark:text-gray-100 font-sans selection:bg-indigo-500 selection:text-white relative overflow-hidden">
-      
+    <div className="relative flex flex-col flex-1 w-full overflow-hidden">
       
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none z-0"></div>
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-tr from-indigo-500/15 to-purple-600/15 blur-[120px] rounded-full pointer-events-none z-0"></div>
 
-      {/* Navbar */}
-      <nav className="w-full backdrop-blur-xl bg-white/70 dark:bg-black/60 border-b border-gray-200/60 dark:border-white/10 z-50 fixed top-0">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-          <Link
-            to="/"
-            className="flex items-center gap-2 text-xl font-black tracking-tighter bg-gradient-to-r from-indigo-600 to-cyan-400 bg-clip-text text-transparent"
-          >
-            <Hexagon className="w-6 h-6 text-indigo-600 dark:text-indigo-400 fill-indigo-600/20" />
-            <span>STUNNET.</span>
-          </Link>
-          <button
-            onClick={toggleTheme}
-            aria-label="Toggle Theme"
-            className="p-2 rounded-full border border-gray-200 dark:border-white/10 bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 transition-all duration-300"
-          >
-            {theme === "light" ? (
-              <Moon className="w-4 h-4 text-gray-800" />
-            ) : (
-              <Sun className="w-4 h-4 text-yellow-400" />
-            )}
-          </button>
-        </div>
-      </nav>
-
-      {/* Main Login Area */}
-      <main className="flex-1 flex items-center justify-center p-6 relative z-10 pt-28 pb-16">
+      <main className="flex-1 flex items-center justify-center py-20 relative z-10">
         <div className="w-full max-w-md bg-white/80 dark:bg-[#111]/80 border border-gray-200 dark:border-white/10 rounded-[2.5rem] p-8 sm:p-10 shadow-2xl relative backdrop-blur-2xl">
           <h2 className="text-3xl font-black mb-2 text-gray-900 dark:text-white tracking-tight">Institutional Login</h2>
           <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-8 font-medium">
@@ -215,7 +185,6 @@ function Login({ toggleTheme, theme }) {
             </button>
           </form>
 
-          {/* Request Account Footer Action */}
           <div className="mt-8 text-center text-xs text-gray-500 font-semibold border-t border-gray-100 dark:border-white/5 pt-6 flex flex-col gap-2">
             <span>Don&apos;t have an institutional profile yet?</span>
             <button
@@ -224,18 +193,17 @@ function Login({ toggleTheme, theme }) {
               className="inline-flex items-center justify-center gap-1.5 text-xs font-black text-indigo-600 dark:text-indigo-400 hover:underline"
             >
               <UserPlus className="w-4 h-4" />
-              <span>Request Account Creation from Admin</span>
+              <span>Request Account Creation</span>
             </button>
           </div>
         </div>
       </main>
 
-
+      {/* INTERACTIVE REQUEST MODALS */}
       {activeModal !== "none" && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
           <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-[2rem] p-6 sm:p-8 w-full max-w-lg shadow-2xl relative max-h-[90vh] overflow-y-auto">
             
-            {/* Modal Header */}
             <div className="flex justify-between items-center pb-4 mb-6 border-b border-gray-100 dark:border-white/5">
               <div className="flex items-center gap-2.5 font-black text-lg text-gray-900 dark:text-white">
                 {activeModal === "account" ? (
@@ -250,15 +218,11 @@ function Login({ toggleTheme, theme }) {
                   </>
                 )}
               </div>
-              <button
-                onClick={closeModal}
-                className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 text-gray-500 transition-colors"
-              >
+              <button onClick={closeModal} className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 text-gray-500 transition-colors">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Modal Alert Banners */}
             {modalSuccess && (
               <div className="mb-6 p-4 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 rounded-2xl text-emerald-700 dark:text-emerald-300 text-xs font-extrabold flex items-center gap-2.5 leading-relaxed">
                 <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
@@ -273,47 +237,27 @@ function Login({ toggleTheme, theme }) {
               </div>
             )}
 
-            {/* --- ACCOUNT CREATION FORM --- */}
+            {/* ACCOUNT CREATION FORM */}
             {activeModal === "account" && (
               <form onSubmit={handleAccountRequest} className="space-y-4">
                 <div>
                   <label className="block text-[11px] font-black mb-1 text-gray-700 dark:text-gray-300 uppercase tracking-wider">
                     College Roll Number
                   </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. 2305581"
-                    value={reqRollNo}
-                    onChange={(e) => setReqRollNo(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs font-bold text-gray-900 dark:text-white outline-none focus:border-indigo-500"
-                    required
-                  />
+                  <input type="text" placeholder="e.g. 2305581" value={reqRollNo} onChange={(e) => setReqRollNo(e.target.value)} className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs font-bold text-gray-900 dark:text-white outline-none focus:border-indigo-500" required />
                 </div>
 
                 <div>
                   <label className="block text-[11px] font-black mb-1 text-gray-700 dark:text-gray-300 uppercase tracking-wider">
                     Full Name
                   </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. Ramandeep Bhatia"
-                    value={reqName}
-                    onChange={(e) => setReqName(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs font-bold text-gray-900 dark:text-white outline-none focus:border-indigo-500"
-                    required
-                  />
+                  <input type="text" placeholder="e.g. Ramandeep Bhatia" value={reqName} onChange={(e) => setReqName(e.target.value)} className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs font-bold text-gray-900 dark:text-white outline-none focus:border-indigo-500" required />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-black mb-1 text-gray-700 dark:text-gray-300 uppercase tracking-wider">
-                      Course
-                    </label>
-                    <select
-                      value={reqCourse}
-                      onChange={(e) => setReqCourse(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs font-bold text-gray-900 dark:text-white outline-none focus:border-indigo-500"
-                    >
+                    <label className="block text-[11px] font-black mb-1 text-gray-700 dark:text-gray-300 uppercase tracking-wider">Course</label>
+                    <select value={reqCourse} onChange={(e) => setReqCourse(e.target.value)} className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs font-bold text-gray-900 dark:text-white outline-none focus:border-indigo-500">
                       <option value="B.Tech">B.Tech</option>
                       <option value="M.Tech">M.Tech</option>
                       <option value="BCA">BCA</option>
@@ -321,14 +265,8 @@ function Login({ toggleTheme, theme }) {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[11px] font-black mb-1 text-gray-700 dark:text-gray-300 uppercase tracking-wider">
-                      Branch
-                    </label>
-                    <select
-                      value={reqBranch}
-                      onChange={(e) => setReqBranch(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs font-bold text-gray-900 dark:text-white outline-none focus:border-indigo-500"
-                    >
+                    <label className="block text-[11px] font-black mb-1 text-gray-700 dark:text-gray-300 uppercase tracking-wider">Branch</label>
+                    <select value={reqBranch} onChange={(e) => setReqBranch(e.target.value)} className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs font-bold text-gray-900 dark:text-white outline-none focus:border-indigo-500">
                       <option value="CSE">CSE</option>
                       <option value="ECE">ECE</option>
                       <option value="ME">Mechanical</option>
@@ -341,81 +279,44 @@ function Login({ toggleTheme, theme }) {
                   <label className="block text-[11px] font-black mb-1 text-gray-700 dark:text-gray-300 uppercase tracking-wider">
                     Initial Requested Password
                   </label>
-                  <input
-                    type="password"
-                    placeholder="Create a strong password"
-                    value={reqPassword}
-                    onChange={(e) => setReqPassword(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs font-bold text-gray-900 dark:text-white outline-none focus:border-indigo-500"
-                    required
-                  />
-                  <p className="text-[10px] text-gray-500 mt-1">
-                    You will use this password once an Administrator approves your account.
-                  </p>
+                  <input type="password" placeholder="Create a strong password" value={reqPassword} onChange={(e) => setReqPassword(e.target.value)} className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs font-bold text-gray-900 dark:text-white outline-none focus:border-indigo-500" required />
+                  <p className="text-[10px] text-gray-500 mt-1">You will use this password once an Administrator approves your account.</p>
                 </div>
 
                 <div className="pt-2">
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white rounded-xl font-black text-xs transition-all flex justify-center items-center gap-2 shadow-md"
-                  >
+                  <button type="submit" disabled={isSubmitting} className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white rounded-xl font-black text-xs transition-all flex justify-center items-center gap-2 shadow-md">
                     {isSubmitting ? <><Loader2 className="w-4 h-4 animate-spin" /> Submitting Request...</> : "Submit Creation Request"}
                   </button>
                 </div>
               </form>
             )}
 
-            {/* --- PASSWORD RESET FORM --- */}
+            {/* PASSWORD RESET FORM */}
             {activeModal === "reset" && (
               <form onSubmit={handlePasswordReset} className="space-y-4">
                 <div>
                   <label className="block text-[11px] font-black mb-1 text-gray-700 dark:text-gray-300 uppercase tracking-wider">
                     Registered Roll Number
                   </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. 2305581"
-                    value={reqRollNo}
-                    onChange={(e) => setReqRollNo(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs font-bold text-gray-900 dark:text-white outline-none focus:border-purple-500"
-                    required
-                  />
+                  <input type="text" placeholder="e.g. 2305581" value={reqRollNo} onChange={(e) => setReqRollNo(e.target.value)} className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs font-bold text-gray-900 dark:text-white outline-none focus:border-purple-500" required />
                 </div>
 
                 <div>
                   <label className="block text-[11px] font-black mb-1 text-gray-700 dark:text-gray-300 uppercase tracking-wider">
                     New Requested Password
                   </label>
-                  <input
-                    type="password"
-                    placeholder="Enter your new desired password"
-                    value={reqPassword}
-                    onChange={(e) => setReqPassword(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs font-bold text-gray-900 dark:text-white outline-none focus:border-purple-500"
-                    required
-                  />
+                  <input type="password" placeholder="Enter your new desired password" value={reqPassword} onChange={(e) => setReqPassword(e.target.value)} className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs font-bold text-gray-900 dark:text-white outline-none focus:border-purple-500" required />
                 </div>
 
                 <div>
                   <label className="block text-[11px] font-black mb-1 text-gray-700 dark:text-gray-300 uppercase tracking-wider">
                     Reason for Reset (Optional)
                   </label>
-                  <textarea
-                    placeholder="e.g. Forgot password / Account locked"
-                    value={reqReason}
-                    onChange={(e) => setReqReason(e.target.value)}
-                    rows="2"
-                    className="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs font-semibold text-gray-900 dark:text-white outline-none focus:border-purple-500 resize-none"
-                  />
+                  <textarea placeholder="e.g. Forgot password / Account locked" value={reqReason} onChange={(e) => setReqReason(e.target.value)} rows="2" className="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs font-semibold text-gray-900 dark:text-white outline-none focus:border-purple-500 resize-none" />
                 </div>
 
                 <div className="pt-2">
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full py-3.5 bg-purple-600 hover:bg-purple-700 disabled:bg-purple-400 text-white rounded-xl font-black text-xs transition-all flex justify-center items-center gap-2 shadow-md"
-                  >
+                  <button type="submit" disabled={isSubmitting} className="w-full py-3.5 bg-purple-600 hover:bg-purple-700 disabled:bg-purple-400 text-white rounded-xl font-black text-xs transition-all flex justify-center items-center gap-2 shadow-md">
                     {isSubmitting ? <><Loader2 className="w-4 h-4 animate-spin" /> Sending to Admin...</> : "Submit Reset Request"}
                   </button>
                 </div>
@@ -425,17 +326,6 @@ function Login({ toggleTheme, theme }) {
           </div>
         </div>
       )}
-
-      {/* Footer */}
-      <footer className="border-t border-gray-200/60 dark:border-white/10 py-6 relative z-10 bg-white/40 dark:bg-black/40 backdrop-blur-md mt-auto">
-        <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-gray-500 dark:text-gray-400 text-xs font-semibold">
-          <div>© 2026 STUNNET Campus Operating System. All rights reserved.</div>
-          <div className="flex gap-6">
-            <Link to="/" className="hover:text-indigo-500 transition-colors">Home Portal</Link>
-            <a href="#" className="hover:text-indigo-500 transition-colors">Admin Contact</a>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

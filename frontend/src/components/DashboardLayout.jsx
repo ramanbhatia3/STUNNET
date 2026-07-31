@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
-import { LogOut, Hexagon, Home, Search as SearchIcon, BookOpen, Users, Briefcase, Bell, User as UserIcon, Sun, Moon, Menu, X, ShieldAlert } from 'lucide-react';
+import { LogOut, Home, Search as SearchIcon, BookOpen, Users, Briefcase, Bell, User as UserIcon, Sun, Moon, Menu, X, ShieldAlert } from 'lucide-react';
 import axios from 'axios';
 
 function DashboardLayout({ toggleTheme, theme }) {
@@ -56,11 +56,10 @@ function DashboardLayout({ toggleTheme, theme }) {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#050505] text-gray-900 dark:text-gray-100 font-sans selection:bg-indigo-500 selection:text-white relative">
+    <div className="w-full relative flex flex-col flex-1">
       
-      {/* Top Navbar */}
-      <nav className="fixed top-0 w-full backdrop-blur-xl bg-white/80 dark:bg-black/80 border-b border-gray-200/80 dark:border-white/10 z-50 h-16 flex items-center transition-all">
-        <div className="max-w-7xl w-full mx-auto px-4 md:px-6 flex justify-between items-center gap-4">
+      <nav className="fixed top-0 w-[90%] left-1/2 -translate-x-1/2 backdrop-blur-xl bg-white/80 dark:bg-black/80 border-b border-gray-200/80 dark:border-white/10 z-50 h-16 flex items-center transition-all">
+        <div className="w-full px-4 md:px-6 flex justify-between items-center gap-4">
           
           <div className="flex items-center gap-3">
             <button 
@@ -70,8 +69,8 @@ function DashboardLayout({ toggleTheme, theme }) {
               {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
             <Link to="/hub/feed" className="flex items-center gap-2 text-xl font-black tracking-tight text-indigo-600 dark:text-indigo-400 shrink-0">
-              <Hexagon className="w-6 h-6 fill-indigo-600/20" /> 
-              <span className="hidden sm:block">STUNNET.</span>
+              <img src="/stunnet.png" alt="STUNNET Logo" className="w-6 h-6 object-contain" /> 
+              <span className="hidden sm:block">STUNNET</span>
             </Link>
           </div>
           
@@ -133,8 +132,7 @@ function DashboardLayout({ toggleTheme, theme }) {
         </div>
       </nav>
 
-      {/* Main Layout Container */}
-      <div className="max-w-7xl mx-auto px-4 md:px-6 pt-20 md:pt-24 pb-12 flex flex-col md:flex-row gap-8 items-start relative">
+      <div className="w-full pt-20 md:pt-24 pb-12 flex flex-col md:flex-row gap-8 items-start relative">
         
         {/* Mobile Navigation Backdrop */}
         {isMobileMenuOpen && (
@@ -183,7 +181,7 @@ function DashboardLayout({ toggleTheme, theme }) {
         </aside>
 
         {/* Dynamic Outlet Render Area */}
-        <main className="flex-1 w-full max-w-3xl min-h-[500px]">
+        <main className="flex-1 w-full min-h-[500px]">
           <div onClick={() => setIsSearching(false)}> 
             <Outlet /> 
           </div>

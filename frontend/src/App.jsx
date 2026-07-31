@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import Navbar from './components/Navbar';
 import Landing from './pages/Landing';
 import Login from './pages/Login';
 import DashboardLayout from './components/DashboardLayout';
@@ -10,7 +11,6 @@ import MeetSeniors from './pages/MeetSeniors';
 import Vault from './pages/Vault';
 import Placements from './pages/Placements';
 import AdminDashboard from './pages/AdminDashboard';
-
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -26,7 +26,6 @@ function ScrollToTop() {
   return null;
 }
 
-// Protective Route Wrapper
 const ProtectedRoute = ({ children }) => {
   const userInfo = localStorage.getItem('userInfo');
   return userInfo ? children : <Navigate to="/login" />;
@@ -47,35 +46,41 @@ function App() {
   const toggleTheme = () => setTheme(theme === 'light' ? 'dark' : 'light');
 
   return (
-    <Router>
-      <ScrollToTop />
-      <Routes>
-        {/* Public Routes */}
-        <Route path="/" element={<Landing toggleTheme={toggleTheme} theme={theme} />} />
-        <Route path="/login" element={<Login toggleTheme={toggleTheme} theme={theme} />} />
-
-        <Route path="/feed" element={<Navigate to="/hub/feed" replace />} />
-        <Route path="/profile" element={<Navigate to="/hub/profile" replace />} />
-
-        {/* Protected Dashboard Routes (The Hub) */}
-        <Route path="/hub" element={
-          <ProtectedRoute>
-            <DashboardLayout toggleTheme={toggleTheme} theme={theme} />
-          </ProtectedRoute>
-        }>
-          <Route index element={<Navigate to="/hub/feed" />} />
-          <Route path="feed" element={<Feed />} />
-          <Route path="profile" element={<Profile />} />
-          <Route path="student/:id" element={<PublicProfile />} />
+    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#050505] text-gray-900 dark:text-gray-100 font-sans selection:bg-indigo-500 selection:text-white flex flex-col">
+      <div className="w-[90%] mx-auto flex flex-col flex-1 relative">
+        <Router>
+          <ScrollToTop />
+          <Navbar toggleTheme={toggleTheme} theme={theme} />
           
-          <Route path="vault" element={<Vault />} />
-          <Route path="seniors" element={<MeetSeniors />} />
-          <Route path="placements" element={<Placements />} />
+          <Routes>
+            {/* Public Routes */}
+            <Route path="/" element={<Landing />} />
+            <Route path="/login" element={<Login />} />
 
-          <Route path="admin" element={<AdminDashboard />} />
-        </Route>
-      </Routes>
-    </Router>
+            <Route path="/feed" element={<Navigate to="/hub/feed" replace />} />
+            <Route path="/profile" element={<Navigate to="/hub/profile" replace />} />
+
+            {/* Protected Dashboard Routes */}
+            <Route path="/hub" element={
+              <ProtectedRoute>
+                <DashboardLayout toggleTheme={toggleTheme} theme={theme} />
+              </ProtectedRoute>
+            }>
+              <Route index element={<Navigate to="/hub/feed" />} />
+              <Route path="feed" element={<Feed />} />
+              <Route path="profile" element={<Profile />} />
+              <Route path="student/:id" element={<PublicProfile />} />
+              
+              <Route path="vault" element={<Vault />} />
+              <Route path="seniors" element={<MeetSeniors />} />
+              <Route path="placements" element={<Placements />} />
+
+              <Route path="admin" element={<AdminDashboard />} />
+            </Route>
+          </Routes>
+        </Router>
+      </div>
+    </div>
   );
 }
 
