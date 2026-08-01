@@ -4,7 +4,7 @@ import axios from 'axios';
 import StudentCard from '../components/StudentCard';
 import Loader from '../components/Loader';
 
-function MeetSeniors() {
+function CampusNetwork() {
   const [students, setStudents] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(true);
@@ -40,11 +40,10 @@ function MeetSeniors() {
             <span>Campus Network</span>
           </h1>
           <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 font-medium max-w-xl leading-relaxed">
-            Connect with batchmates, find academic project collaborators, and explore the engineering stacks of your seniors.
+            Connect with batchmates, find academic project collaborators, and explore the engineering stacks of your peers.
           </p>
         </div>
         
-        {/* Search Bar */}
         <div className="relative w-full md:w-72 shrink-0">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
           <input 
@@ -57,7 +56,6 @@ function MeetSeniors() {
         </div>
       </div>
 
-      {/* Directory Grid */}
       {isLoading ? (
         <Loader text="Loading directory profiles..." />
       ) : (
@@ -67,7 +65,7 @@ function MeetSeniors() {
               <StudentCard key={student._id} student={student} />
             ))
           ) : (
-            <div className="col-span-1 md:col-span-2 text-center py-12 text-xs font-bold text-gray-400 uppercase tracking-wider bg-white dark:bg-[#111] rounded-sm border border-gray-200 dark:border-white/10">
+            <div className="col-span-1 md:col-span-2 text-center py-12 text-xs font-bold text-gray-400 uppercase tracking-wider bg-white dark:bg-[#111] rounded-md border border-gray-200 dark:border-white/10">
               No student profiles match your search parameter.
             </div>
           )}
@@ -77,4 +75,4 @@ function MeetSeniors() {
   );
 }
 
-export default MeetSeniors;
+export default CampusNetwork;

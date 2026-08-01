@@ -1,8 +1,5 @@
 const Post = require('../models/Post');
 
-// @desc    Create a new post
-// @route   POST /api/posts
-// @access  Private
 const createPost = async (req, res) => {
     const { type, title, content, itemStatus } = req.body;
 
@@ -31,21 +28,17 @@ const createPost = async (req, res) => {
     }
 };
 
-
-// @desc    Get all posts (The personalized feed)
-// @route   GET /api/posts
-// @access  Private
 const getPosts = async (req, res) => {
-    const { type } = req.query; // filtering like /api/posts?type=blog
+    const { type } = req.query; 
 
     let query = {};
     if (type) query.type = type;
 
     try {
         const posts = await Post.find(query)
-            .populate('author', 'name rollNo profilePicture branch') // Get author details
-            .populate('comments.user', 'name profilePicture') // Get comment author details
-            .sort({ createdAt: -1 }); // Newest first
+            .populate('author', 'name rollNo profilePicture branch') 
+            .populate('comments.user', 'name profilePicture') 
+            .sort({ createdAt: -1 }); 
 
         res.json(posts);
     } catch (error) {
@@ -53,22 +46,16 @@ const getPosts = async (req, res) => {
     }
 };
 
-// @desc    Toggle Like on a post
-// @route   PUT /api/posts/:id/like
-// @access  Private
 const toggleLike = async (req, res) => {
     try {
         const post = await Post.findById(req.params.id);
         if (!post) return res.status(404).json({ message: 'Post not found' });
 
-        // if user already liked the post
         const alreadyLiked = post.likes.includes(req.user._id);
 
         if (alreadyLiked) {
-            // Unlike
             post.likes = post.likes.filter(id => id.toString() !== req.user._id.toString());
         } else {
-            // Like 
             post.likes.push(req.user._id);
         }
 
@@ -79,9 +66,6 @@ const toggleLike = async (req, res) => {
     }
 };
 
-// @desc    Add a comment to a post
-// @route   POST /api/posts/:id/comment
-// @access  Private
 const addComment = async (req, res) => {
     const { text } = req.body;
 

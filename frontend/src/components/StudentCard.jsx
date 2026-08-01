@@ -3,7 +3,7 @@ import { MapPin, Code, ChevronRight } from 'lucide-react';
 
 function StudentCard({ student }) {
   return (
-    <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-sm p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between h-full group">
+    <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-md p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between h-full group">
       <div>
         <div className="flex items-start gap-4 mb-4">
           <img 
@@ -47,7 +47,7 @@ function StudentCard({ student }) {
 
       <Link 
         to={`/hub/student/${student._id}`} 
-        className="w-full py-2.5 bg-gray-50 dark:bg-white/5 hover:bg-indigo-600 dark:hover:bg-indigo-600 text-gray-700 dark:text-gray-300 hover:text-white dark:hover:text-white rounded-sm  text-xs font-extrabold flex justify-center items-center gap-1 transition-all border border-transparent hover:shadow-md"
+        className="w-full py-2.5 bg-gray-50 dark:bg-white/5 hover:bg-indigo-600 dark:hover:bg-indigo-600 text-gray-700 dark:text-gray-300 hover:text-white dark:hover:text-white rounded-sm text-xs font-extrabold flex justify-center items-center gap-1 transition-all border border-transparent hover:shadow-md"
       >
         <span>View Full Profile</span>
         <ChevronRight className="w-4 h-4" />

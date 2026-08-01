@@ -7,7 +7,7 @@ import DashboardLayout from './components/DashboardLayout';
 import Feed from './pages/Feed';
 import Profile from './pages/Profile';
 import PublicProfile from './pages/PublicProfile';
-import MeetSeniors from './pages/MeetSeniors';
+import CampusNetwork from './pages/CampusNetwork';
 import Vault from './pages/Vault';
 import Placements from './pages/Placements';
 import AdminDashboard from './pages/AdminDashboard';
@@ -26,7 +26,6 @@ function ScrollToTop() {
   return null;
 }
 
-// Protective Route Wrapper
 const ProtectedRoute = ({ children }) => {
   const userInfo = localStorage.getItem('userInfo');
   return userInfo ? children : <Navigate to="/login" />;
@@ -54,14 +53,12 @@ function App() {
           <Navbar toggleTheme={toggleTheme} theme={theme} />
           
           <Routes>
-            {/* Public Routes */}
             <Route path="/" element={<Landing />} />
             <Route path="/login" element={<Login />} />
 
             <Route path="/feed" element={<Navigate to="/hub/feed" replace />} />
             <Route path="/profile" element={<Navigate to="/hub/profile" replace />} />
 
-            {/* Protected Dashboard Routes */}
             <Route path="/hub" element={
               <ProtectedRoute>
                 <DashboardLayout toggleTheme={toggleTheme} theme={theme} />
@@ -73,7 +70,7 @@ function App() {
               <Route path="student/:id" element={<PublicProfile />} />
               
               <Route path="vault" element={<Vault />} />
-              <Route path="seniors" element={<MeetSeniors />} />
+              <Route path="network" element={<CampusNetwork />} />
               <Route path="placements" element={<Placements />} />
 
               <Route path="admin" element={<AdminDashboard />} />

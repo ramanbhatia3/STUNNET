@@ -52,7 +52,7 @@ function Profile() {
 
   return (
     <div className="w-full space-y-6">
-      <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-sm p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-md p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <img 
             src={profile.profilePicture || "https://img.freepik.com/premium-vector/default-avatar-profile-icon-social-media-user-image-gray-avatar-icon-blank-profile-silhouette-vector-illustration_561158-3485.jpg"} 
@@ -84,7 +84,7 @@ function Profile() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-6">
           {/* Tech Stack */}
-          <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-sm p-6 shadow-sm">
+          <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-md p-6 shadow-sm">
             <h3 className="text-xs font-black mb-4 flex items-center gap-2 text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
               <Code className="w-4 h-4" /> Technical Stack
             </h3>
@@ -112,7 +112,7 @@ function Profile() {
           </div>
 
           {/* Projects */}
-          <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-sm p-6 shadow-sm">
+          <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-md p-6 shadow-sm">
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-xs font-black flex items-center gap-2 text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">
                 <FolderGit2 className="w-4 h-4" /> Engineering Projects
@@ -131,7 +131,7 @@ function Profile() {
             <div className="space-y-3">
               {isEditing ? (
                 projects.map((proj, i) => (
-                  <div key={i} className="bg-gray-50 dark:bg-black/40 border border-gray-200 dark:border-white/10 p-4 rounded-sm space-y-2.5 relative">
+                  <div key={i} className="bg-gray-50 dark:bg-black/40 border border-gray-200 dark:border-white/10 p-4 rounded-md space-y-2.5 relative">
                     <div className="flex justify-between items-center">
                       <span className="text-[10px] font-black text-gray-400 uppercase tracking-wider">Project #{i+1}</span>
                       <button onClick={() => setProjects(projects.filter((_, idx) => idx !== i))} type="button" className="text-red-500 hover:text-red-700">
@@ -188,7 +188,7 @@ function Profile() {
         </div>
 
         {/* Activity Timeline */}
-        <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-sm p-6 shadow-sm h-fit">
+        <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-md p-6 shadow-sm h-fit">
           <h3 className="text-xs font-black mb-5 flex items-center gap-2 uppercase tracking-wider text-gray-900 dark:text-gray-100">
             <Sparkles className="w-4 h-4 text-amber-500" /> Recent Campus Activity
           </h3>

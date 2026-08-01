@@ -2,13 +2,6 @@ const User = require('../models/User');
 const Request = require('../models/Request');
 const bcrypt = require('bcryptjs');
 
-// ==========================================
-// PUBLIC REQUEST SUBMISSION (No Token Needed)
-// ==========================================
-
-// @desc    Submit an Account Creation Request
-// @route   POST /api/hub/requests/account
-// @access  Public
 const requestAccountCreation = async (req, res) => {
     const { rollNo, name, course, branch, requestedPassword } = req.body;
 
@@ -42,9 +35,6 @@ const requestAccountCreation = async (req, res) => {
     }
 };
 
-// @desc    Submit a Password Reset Request
-// @route   POST /api/hub/requests/reset-password
-// @access  Public
 const requestPasswordReset = async (req, res) => {
     const { rollNo, reason, requestedPassword } = req.body;
 
@@ -72,13 +62,6 @@ const requestPasswordReset = async (req, res) => {
     }
 };
 
-// ==========================================
-// ADMIN DASHBOARD CONTROLLERS (Admin Only)
-// ==========================================
-
-// @desc    Get all pending system requests
-// @route   GET /api/hub/admin/requests
-// @access  Private/Admin
 const getPendingRequests = async (req, res) => {
     try {
         const requests = await Request.find({ status: 'pending' }).sort({ createdAt: -1 });
@@ -88,9 +71,6 @@ const getPendingRequests = async (req, res) => {
     }
 };
 
-// @desc    Approve or Reject a request
-// @route   PUT /api/hub/admin/requests/:id
-// @access  Private/Admin
 const processRequest = async (req, res) => {
     const { action } = req.body; // 'approve' or 'reject'
 
@@ -141,9 +121,6 @@ const processRequest = async (req, res) => {
     }
 };
 
-// @desc    Directly Create a Student (Manual Admin Override)
-// @route   POST /api/hub/admin/users
-// @access  Private/Admin
 const directCreateStudent = async (req, res) => {
     const { rollNo, name, password, course, branch } = req.body;
 
@@ -166,9 +143,6 @@ const directCreateStudent = async (req, res) => {
     }
 };
 
-// @desc    Directly Change Any User's Password (Manual Admin Override)
-// @route   PUT /api/hub/admin/users/:id/password
-// @access  Private/Admin
 const directChangePassword = async (req, res) => {
     const { newPassword } = req.body;
     if (!newPassword) return res.status(400).json({ message: 'New password is required.' });

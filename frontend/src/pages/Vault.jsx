@@ -90,7 +90,7 @@ function Vault() {
         </p>
       </div>
 
-      <form onSubmit={handleUpload} className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-sm p-4 md:p-5 shadow-sm space-y-4">
+      <form onSubmit={handleUpload} className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-md p-4 md:p-5 shadow-sm space-y-4">
         <h3 className="font-extrabold text-sm flex items-center gap-2 text-gray-900 dark:text-gray-100 uppercase tracking-wider">
           <Upload className="w-4 h-4 text-cyan-500" /> Contribute Academic Material
         </h3>
@@ -117,17 +117,17 @@ function Vault() {
             onChange={(e) => setSemester(e.target.value)} 
             className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-sm px-4 py-2.5 text-xs outline-none font-bold dark:text-white"
           >
-            {[1,2,3,4,5,6,7,8].map(sem => <option key={sem} value={sem}>Semester {sem}</option>)}
+            {[1,2,3,4,5,6,7,8].map(sem => <option className="bg-white dark:bg-[#111] text-gray-900 dark:text-white" key={sem} value={sem}>Semester {sem}</option>)}
           </select>
           <select 
             value={branch} 
             onChange={(e) => setBranch(e.target.value)} 
             className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-sm px-4 py-2.5 text-xs outline-none font-bold dark:text-white"
           >
-            <option value="CSE">CSE</option> 
-            <option value="ECE">ECE</option> 
-            <option value="ME">Mechanical</option> 
-            <option value="CE">Civil</option>
+            <option className="bg-white dark:bg-[#111] text-gray-900 dark:text-white" value="CSE">CSE</option> 
+            <option className="bg-white dark:bg-[#111] text-gray-900 dark:text-white" value="ECE">ECE</option> 
+            <option className="bg-white dark:bg-[#111] text-gray-900 dark:text-white" value="ME">Mechanical</option> 
+            <option className="bg-white dark:bg-[#111] text-gray-900 dark:text-white" value="CE">Civil</option>
           </select>
         </div>
 
@@ -157,7 +157,6 @@ function Vault() {
         </div>
       </form>
 
-      {/* Resources Grid */}
       {isLoading ? (
         <Loader text="Loading academic vault..." />
       ) : (
@@ -172,7 +171,7 @@ function Vault() {
               />
             ))
           ) : (
-            <div className="col-span-1 sm:col-span-2 text-center py-12 text-xs font-bold text-gray-400 uppercase tracking-wider bg-white dark:bg-[#111] rounded-sm border border-gray-200 dark:border-white/10">
+            <div className="col-span-1 sm:col-span-2 text-center py-12 text-xs font-bold text-gray-400 uppercase tracking-wider bg-white dark:bg-[#111] rounded-md border border-gray-200 dark:border-white/10">
               No study materials have been uploaded for this filter yet.
             </div>
           )}

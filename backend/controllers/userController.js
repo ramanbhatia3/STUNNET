@@ -1,9 +1,6 @@
 const User = require('../models/User');
 const Post = require('../models/Post');
 
-// @desc    Get current logged in user's profile
-// @route   GET /api/users/profile
-// @access  Private
 const getUserProfile = async (req, res) => {
     try {
         const user = await User.findById(req.user._id).select('-password');
@@ -18,9 +15,6 @@ const getUserProfile = async (req, res) => {
     }
 };
 
-// @desc    Update user profile 
-// @route   PUT /api/users/profile
-// @access  Private
 const updateUserProfile = async (req, res) => {
     try {
         const user = await User.findById(req.user._id);
@@ -45,9 +39,6 @@ const updateUserProfile = async (req, res) => {
     }
 };
 
-// @desc    Get all students 
-// @route   GET /api/users
-// @access  Private
 const getAllStudents = async (req, res) => {
     try {
         const students = await User.find({}).select('-password');
@@ -57,11 +48,6 @@ const getAllStudents = async (req, res) => {
     }
 };
 
-// --- NEW FEATURES FOR SEARCH & FOLLOW ---
-
-// @desc    Search users by name or roll number
-// @route   GET /api/users/search?keyword=raman
-// @access  Private
 const searchUsers = async (req, res) => {
     const keyword = req.query.keyword ? {
         $or: [
@@ -71,7 +57,6 @@ const searchUsers = async (req, res) => {
     } : {};
 
     try {
-        // Find users matching keyword, exclude the current logged-in user
         const users = await User.find({ ...keyword, _id: { $ne: req.user._id } }).select('-password');
         res.json(users);
     } catch (error) {
@@ -79,15 +64,10 @@ const searchUsers = async (req, res) => {
     }
 };
 
-// @desc    Get specific user profile by ID (Public Profile)
-// @route   GET /api/users/:id
-// @access  Private
 const getUserById = async (req, res) => {
     try {
-        // Get the user and also populate their followers/following to get counts
         const user = await User.findById(req.params.id).select('-password');
         if (user) {
-            // Fetch posts made by this user
             const userPosts = await Post.find({ author: user._id }).sort({ createdAt: -1 });
             res.json({ profile: user, posts: userPosts });
         } else {
@@ -98,9 +78,6 @@ const getUserById = async (req, res) => {
     }
 };
 
-// @desc    Follow / Unfollow User
-// @route   PUT /api/users/:id/follow
-// @access  Private
 const toggleFollowUser = async (req, res) => {
     try {
         const targetUser = await User.findById(req.params.id);
@@ -108,7 +85,6 @@ const toggleFollowUser = async (req, res) => {
 
         if (!targetUser) return res.status(404).json({ message: 'User not found' });
         
-        // Cannot follow yourself
         if (targetUser._id.toString() === currentUser._id.toString()) {
             return res.status(400).json({ message: "You cannot follow yourself" });
         }
@@ -116,11 +92,9 @@ const toggleFollowUser = async (req, res) => {
         const isFollowing = currentUser.following.includes(targetUser._id);
 
         if (isFollowing) {
-            // Unfollow logic
             currentUser.following = currentUser.following.filter(id => id.toString() !== targetUser._id.toString());
             targetUser.followers = targetUser.followers.filter(id => id.toString() !== currentUser._id.toString());
         } else {
-            // Follow logic
             currentUser.following.push(targetUser._id);
             targetUser.followers.push(currentUser._id);
         }

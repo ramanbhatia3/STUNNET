@@ -95,7 +95,6 @@ function Feed() {
 
   return (
     <div className="w-full space-y-4">
-      {/* Category Navigation Tabs */}
       <div className="flex gap-2 overflow-x-auto pb-2 mb-4 scrollbar-hide">
         {['all', 'announcement', 'blog', 'lost-found'].map((tab) => (
           <button 
@@ -108,22 +107,21 @@ function Feed() {
         ))}
       </div>
 
-      {/* Post Submission Console */}
       {user.role === 'admin' || activeTab !== 'announcement' ? (
-        <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-sm p-4 shadow-sm">
+        <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-md p-4 shadow-sm">
           {(activeTab === 'all' || postType === 'lost-found') && (
             <div className="flex flex-wrap gap-3 items-center mb-3">
               {activeTab === 'all' && (
                 <select value={postType} onChange={(e) => setPostType(e.target.value)} className="bg-gray-50 dark:bg-white/5 text-xs font-extrabold px-3 py-1.5 rounded-sm outline-none text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-white/10">
-                  <option value="blog">Student Blog</option>
-                  <option value="lost-found">Lost & Found</option>
-                  {user.role === 'admin' && <option value="announcement">Announcement</option>}
+                  <option className="bg-white dark:bg-[#111] text-gray-900 dark:text-white" value="blog">Student Blog</option>
+                  <option className="bg-white dark:bg-[#111] text-gray-900 dark:text-white" value="lost-found">Lost & Found</option>
+                  {user.role === 'admin' && <option className="bg-white dark:bg-[#111] text-gray-900 dark:text-white" value="announcement">Announcement</option>}
                 </select>
               )}
               {postType === 'lost-found' && (
-                <select value={itemStatus} onChange={(e) => setItemStatus(e.target.value)} className="bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 text-xs font-extrabold px-3 py-1.5 rounded-md outline-none border border-pink-100 dark:border-pink-500/20">
-                  <option value="lost">Lost Item</option>
-                  <option value="found">Found Item</option>
+                <select value={itemStatus} onChange={(e) => setItemStatus(e.target.value)} className="bg-pink-50 dark:bg-pink-500/10 text-pink-600 dark:text-pink-400 text-xs font-extrabold px-3 py-1.5 rounded-sm outline-none border border-pink-100 dark:border-pink-500/20">
+                  <option className="bg-white dark:bg-[#111] text-gray-900 dark:text-white" value="lost">Lost Item</option>
+                  <option className="bg-white dark:bg-[#111] text-gray-900 dark:text-white" value="found">Found Item</option>
                 </select>
               )}
             </div>
@@ -157,13 +155,12 @@ function Feed() {
          </div>
       )}
 
-      {/* Dynamic Feed Rendering */}
       {isLoading ? (
         <Loader text="Fetching campus activity..." />
       ) : (
         <div className="space-y-4">
           {posts.length === 0 ? (
-            <div className="text-center py-12 text-xs font-bold text-gray-400 uppercase tracking-wider bg-white dark:bg-[#111] rounded-sm border border-gray-200 dark:border-white/10">
+            <div className="text-center py-12 text-xs font-bold text-gray-400 uppercase tracking-wider bg-white dark:bg-[#111] rounded-md border border-gray-200 dark:border-white/10">
               No activity recorded in this module yet.
             </div>
           ) : (

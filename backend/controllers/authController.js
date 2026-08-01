@@ -1,9 +1,6 @@
 const User = require('../models/User');
 const generateToken = require('../utils/generateToken');
 
-// @desc    One-time setup for the first Admin
-// @route   POST /api/auth/setup-admin
-// @access  Public (Locks after one use)
 const setupInitialAdmin = async (req, res) => {
     const adminExists = await User.findOne({ role: 'admin' });
 
@@ -33,9 +30,6 @@ const setupInitialAdmin = async (req, res) => {
     }
 };
 
-// @desc    Auth user & get token (Used by both Students & Admins)
-// @route   POST /api/auth/login
-// @access  Public
 const loginUser = async (req, res) => {
     const { rollNo, password } = req.body;
 
@@ -54,9 +48,6 @@ const loginUser = async (req, res) => {
     }
 };
 
-// @desc    Register a new student
-// @route   POST /api/auth/register
-// @access  Private/Admin Only
 const registerStudent = async (req, res) => {
     const { rollNo, name, password, course, branch } = req.body;
 

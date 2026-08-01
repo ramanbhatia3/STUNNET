@@ -4,11 +4,11 @@ function ResourceCard({ resource, currentUserId, onUpvote }) {
   const hasUpvoted = resource.upvotes?.includes(currentUserId);
 
   return (
-    <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-sm p-5 shadow-sm hover:border-gray-300 dark:hover:border-white/20 transition-all flex flex-col justify-between h-full group">
+    <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-md p-5 shadow-sm hover:border-gray-300 dark:hover:border-white/20 transition-all flex flex-col justify-between h-full group">
       <div>
         <div className="flex justify-between items-start gap-3 mb-3">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 rounded-sm flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <div className="w-11 h-11 bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 rounded-md flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <FileText className="w-5 h-5 text-blue-600 dark:text-blue-400" />
             </div>
             <div>

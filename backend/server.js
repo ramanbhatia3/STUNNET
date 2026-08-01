@@ -21,15 +21,12 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/auth', require('./routes/authRoutes'));
-
 app.use('/api/posts', require('./routes/postRoutes'));
-
 app.use('/api/users', require('./routes/userRoutes'));
-
 app.use('/api/hub', require('./routes/hubRoutes'));
 
 
-const PORT = process.env.PORT
+const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
     console.log(`Server running in development mode on port ${PORT}`);

@@ -1,10 +1,6 @@
 const Resource = require('../models/Resource');
 const Job = require('../models/Job');
 
-// ==========================================
-// RESOURCE VAULT CONTROLLERS
-// ==========================================
-
 const uploadResource = async (req, res) => {
     const { title, subject, semester, branch } = req.body;
 
@@ -64,10 +60,6 @@ const toggleResourceUpvote = async (req, res) => {
     }
 };
 
-// ==========================================
-// PLACEMENTS CELL CONTROLLERS (ADMIN ONLY)
-// ==========================================
-
 const createJob = async (req, res) => {
     const { title, company, description, applyLink, roleType } = req.body;
 
@@ -79,7 +71,7 @@ const createJob = async (req, res) => {
             applyLink,
             roleType,
             postedBy: req.user._id,
-            isVerified: true //
+            isVerified: true
         });
 
         const populatedJob = await Job.findById(job._id).populate('postedBy', 'name role profilePicture');

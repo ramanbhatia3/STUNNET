@@ -13,7 +13,7 @@ const { protect } = require('../middlewares/authMiddleware');
 // Get all students 
 router.get('/', protect, getAllStudents);
 
-// Search Route (MUST be placed before /:id route so express doesn't confuse "search" for an ID)
+// Search Route
 router.get('/search', protect, searchUsers);
 
 // My Profile 

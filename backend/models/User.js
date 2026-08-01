@@ -41,7 +41,7 @@ const userSchema = new mongoose.Schema({
         type: String, 
         default: 'https://img.freepik.com/premium-vector/default-avatar-profile-icon-social-media-user-image-gray-avatar-icon-blank-profile-silhouette-vector-illustration_561158-3485.jpg'
     },
-    // --- NEW: FOLLOW SYSTEM ---
+    // --- FOLLOW SYSTEM ---
     followers: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
     following: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }]
 }, { timestamps: true });

@@ -24,7 +24,6 @@ router.route('/jobs')
     .get(protect, getJobs)
     .post(protect, admin, createJob);
 
-
 // Public Routes 
 router.post('/requests/account', requestAccountCreation);
 router.post('/requests/reset-password', requestPasswordReset);

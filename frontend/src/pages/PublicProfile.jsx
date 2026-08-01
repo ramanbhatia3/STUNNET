@@ -50,7 +50,7 @@ function PublicProfile() {
         <ArrowLeft className="w-4 h-4" /> Back to Feed
       </Link>
 
-      <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-sm p-6 shadow-sm space-y-6">
+      <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-md p-6 shadow-sm space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <img 
@@ -96,7 +96,7 @@ function PublicProfile() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-6">
           {/* Tech Stack */}
-          <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-sm p-6 shadow-sm">
+          <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-md p-6 shadow-sm">
             <h3 className="text-xs font-black mb-4 flex items-center gap-2 text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
               <Code className="w-4 h-4" /> Technical Stack
             </h3>
@@ -114,7 +114,7 @@ function PublicProfile() {
           </div>
 
           {/* Projects */}
-          <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-sm p-6 shadow-sm">
+          <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-md p-6 shadow-sm">
             <h3 className="text-xs font-black mb-4 flex items-center gap-2 text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">
               <FolderGit2 className="w-4 h-4" /> Project Portfolio
             </h3>
@@ -144,7 +144,7 @@ function PublicProfile() {
         </div>
 
         {/* Activity Feed */}
-        <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-sm p-6 shadow-sm h-fit">
+        <div className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-md p-6 shadow-sm h-fit">
           <h3 className="text-xs font-black mb-5 flex items-center gap-2 uppercase tracking-wider text-gray-900 dark:text-gray-100">
             <Sparkles className="w-4 h-4 text-amber-500" /> Published Activity
           </h3>
@@ -154,7 +154,7 @@ function PublicProfile() {
               posts.map(post => (
                 <div key={post._id} className="p-4 rounded-sm bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/5">
                   <div className="flex justify-between items-center mb-1.5">
-                    <span className="text-[10px] font-black text-indigo-600 dark:text-indigo-400 uppercase bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 px-2 py-0.5 rounded-sm">
+                    <span className="text-[10px] font-black text-indigo-600 dark:text-indigo-400 uppercase bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 px-2 py-0.5 mb-1 rounded-sm">
                       {post.type}
                     </span>
                     <span className="text-[11px] font-semibold text-gray-400">
@@ -166,7 +166,7 @@ function PublicProfile() {
                 </div>
               ))
             ) : (
-              <div className="text-center py-8 text-xs font-semibold text-gray-400 italic border border-dashed border-gray-200 dark:border-white/10 rounded-2xl">
+              <div className="text-center py-8 text-xs font-semibold text-gray-400 italic border border-dashed border-gray-200 dark:border-white/10 rounded-md">
                 No recent activity recorded for this student.
               </div>
             )}

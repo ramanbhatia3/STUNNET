@@ -7,8 +7,17 @@ function Landing() {
   const [openFaq, setOpenFaq] = useState(null);
 
   useEffect(() => {
-    const userInfo = localStorage.getItem('userInfo');
-    if (userInfo) setUser(JSON.parse(userInfo));
+    const checkUser = () => {
+      const userInfo = localStorage.getItem('userInfo');
+      setUser(userInfo ? JSON.parse(userInfo) : null);
+    };
+    checkUser();
+    window.addEventListener('auth-change', checkUser);
+    window.addEventListener('storage', checkUser);
+    return () => {
+      window.removeEventListener('auth-change', checkUser);
+      window.removeEventListener('storage', checkUser);
+    };
   }, []);
 
   const toggleFaq = (index) => {
@@ -26,13 +35,12 @@ function Landing() {
     <div className="relative overflow-hidden flex flex-col flex-1 w-full">
       
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none z-0"></div>
-      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-gradient-to-tr from-indigo-500/15 to-cyan-400/15 dark:from-indigo-600/15 dark:to-purple-600/15 blur-[120px] rounded-full pointer-events-none z-0"></div>
+      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-gradient-to-tr from-indigo-500/15 to-cyan-400/15 dark:from-indigo-600/15 dark:to-purple-600/15 blur-[120px] rounded-md pointer-events-none z-0"></div>
 
-      {/* Hero Section */}
       <main className="relative pt-36 pb-20 flex flex-col items-center text-center w-[90%] max-w-7xl mx-auto z-10">
         {user ? (
           <div className="w-full flex flex-col items-center">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-xs font-extrabold mb-6 uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-xs font-extrabold mb-6 uppercase tracking-wider">
               <Zap className="w-3.5 h-3.5 fill-current" /> Active Session Access
             </div>
             
@@ -47,27 +55,27 @@ function Landing() {
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 w-full">
-              <Link to="/hub/feed" className="p-6 bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-3xl hover:border-indigo-500/50 hover:-translate-y-1 transition-all group flex flex-col items-center gap-3 shadow-sm">
+              <Link to="/hub/feed" className="p-10 bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-md hover:border-indigo-500/50 hover:-translate-y-1 transition-all group flex flex-col items-center gap-3 shadow-sm">
                 <Megaphone className="w-8 h-8 text-indigo-500 group-hover:scale-110 transition-transform" />
                 <span className="font-extrabold text-sm">Announcements</span>
               </Link>
-              <Link to="/hub/feed" className="p-6 bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-3xl hover:border-cyan-500/50 hover:-translate-y-1 transition-all group flex flex-col items-center gap-3 shadow-sm">
+              <Link to="/hub/feed" className="p-10 bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-md hover:border-cyan-500/50 hover:-translate-y-1 transition-all group flex flex-col items-center gap-3 shadow-sm">
                 <PenSquare className="w-8 h-8 text-cyan-500 group-hover:scale-110 transition-transform" />
                 <span className="font-extrabold text-sm">Student Blogs</span>
               </Link>
-              <Link to="/hub/feed" className="p-6 bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-3xl hover:border-pink-500/50 hover:-translate-y-1 transition-all group flex flex-col items-center gap-3 shadow-sm">
+              <Link to="/hub/feed" className="p-10 bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-md hover:border-pink-500/50 hover:-translate-y-1 transition-all group flex flex-col items-center gap-3 shadow-sm">
                 <Search className="w-8 h-8 text-pink-500 group-hover:scale-110 transition-transform" />
                 <span className="font-extrabold text-sm">Lost & Found</span>
               </Link>
-              <Link to="/hub/seniors" className="p-6 bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-3xl hover:border-purple-500/50 hover:-translate-y-1 transition-all group flex flex-col items-center gap-3 shadow-sm">
+              <Link to="/hub/network" className="p-10 bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-md hover:border-purple-500/50 hover:-translate-y-1 transition-all group flex flex-col items-center gap-3 shadow-sm">
                 <Users className="w-8 h-8 text-purple-500 group-hover:scale-110 transition-transform" />
                 <span className="font-extrabold text-sm">Campus Network</span>
               </Link>
-              <Link to="/hub/vault" className="p-6 bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-3xl hover:border-blue-500/50 hover:-translate-y-1 transition-all group flex flex-col items-center gap-3 shadow-sm">
+              <Link to="/hub/vault" className="p-10 bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-md hover:border-blue-500/50 hover:-translate-y-1 transition-all group flex flex-col items-center gap-3 shadow-sm">
                 <BookOpen className="w-8 h-8 text-blue-500 group-hover:scale-110 transition-transform" />
                 <span className="font-extrabold text-sm">Resource Vault</span>
               </Link>
-              <Link to="/hub/placements" className="p-6 bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-3xl hover:border-green-500/50 hover:-translate-y-1 transition-all group flex flex-col items-center gap-3 shadow-sm">
+              <Link to="/hub/placements" className="p-10 bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-md hover:border-green-500/50 hover:-translate-y-1 transition-all group flex flex-col items-center gap-3 shadow-sm">
                 <Briefcase className="w-8 h-8 text-emerald-500 group-hover:scale-110 transition-transform" />
                 <span className="font-extrabold text-sm">Placements</span>
               </Link>
@@ -80,7 +88,7 @@ function Landing() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-600"></span>
               </span>
-              V1.0 Live Institutional Deployment
+              v1.0 Live in Campus
             </div>
             
             <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tight mb-6 leading-[1.1]">
@@ -95,10 +103,10 @@ function Landing() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto justify-center">
-              <Link to="/login" className="px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-black text-sm transition-all shadow-lg hover:shadow-indigo-500/25 hover:-translate-y-0.5 text-center">
+              <Link to="/login" className="px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-md font-black text-sm transition-all shadow-md hover:shadow-indigo-500/25 hover:-translate-y-0.5 text-center">
                 Access Student Portal
               </Link>
-              <Link to="/login" className="px-8 py-4 bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 hover:bg-gray-50 dark:hover:bg-white/5 rounded-2xl font-black text-sm transition-all text-center">
+              <Link to="/login" className="px-8 py-4 bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 hover:bg-gray-50 dark:hover:bg-white/5 rounded-md font-black text-sm transition-all text-center">
                 Admin Console
               </Link>
             </div>
@@ -106,13 +114,12 @@ function Landing() {
         )}
       </main>
 
-      {/* Public Marketing Sections */}
       {!user && (
         <>
           <section className="py-12 border-y border-gray-200/60 dark:border-white/5 bg-white/40 dark:bg-black/20 backdrop-blur-md relative z-10 w-full">
             <div className="w-[90%] max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
               <div>
-                <div className="text-3xl sm:text-4xl font-black text-indigo-600 dark:text-indigo-400">500+</div>
+                <div className="text-3xl sm:text-4xl font-black text-indigo-600 dark:text-indigo-400">50+</div>
                 <div className="text-xs font-bold text-gray-500 uppercase tracking-wider mt-1">Study Modules Shared</div>
               </div>
               <div>
@@ -137,24 +144,24 @@ function Landing() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="p-8 rounded-3xl bg-white dark:bg-[#111] border border-gray-200/80 dark:border-white/10 hover:border-indigo-500/50 transition-all duration-300 group shadow-sm">
-                <div className="w-12 h-12 bg-indigo-50 dark:bg-indigo-500/10 flex items-center justify-center rounded-2xl mb-6 group-hover:-translate-y-1 transition-transform duration-300">
+              <div className="p-8 rounded-lg cursor-pointer bg-white dark:bg-[#111] border border-gray-200/80 dark:border-white/10 hover:border-indigo-500/50 transition-all duration-300 group shadow-sm">
+                <div className="w-12 h-12 bg-indigo-50 dark:bg-indigo-500/10 flex items-center justify-center rounded-md mb-6 group-hover:-translate-y-1 transition-transform duration-300">
                   <BookOpen className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
                 </div>
                 <h3 className="text-xl font-extrabold mb-2.5">Resource Vault</h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">Access peer-reviewed notes, previous year question papers, and specialized engineering study materials organized by branch and semester.</p>
               </div>
 
-              <div className="p-8 rounded-3xl bg-white dark:bg-[#111] border border-gray-200/80 dark:border-white/10 hover:border-cyan-500/50 transition-all duration-300 group shadow-sm">
-                <div className="w-12 h-12 bg-cyan-50 dark:bg-cyan-500/10 flex items-center justify-center rounded-2xl mb-6 group-hover:-translate-y-1 transition-transform duration-300">
+              <div className="p-8 rounded-lg cursor-pointer bg-white dark:bg-[#111] border border-gray-200/80 dark:border-white/10 hover:border-cyan-500/50 transition-all duration-300 group shadow-sm">
+                <div className="w-12 h-12 bg-cyan-50 dark:bg-cyan-500/10 flex items-center justify-center rounded-md mb-6 group-hover:-translate-y-1 transition-transform duration-300">
                   <Search className="w-6 h-6 text-cyan-600 dark:text-cyan-400" />
                 </div>
                 <h3 className="text-xl font-extrabold mb-2.5">Lost & Found Hub</h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">Misplaced your ID card, laboratory manuals, or electronics? Broadcast photographic evidence to mobilize the campus network for rapid recovery.</p>
               </div>
 
-              <div className="p-8 rounded-3xl bg-white dark:bg-[#111] border border-gray-200/80 dark:border-white/10 hover:border-purple-500/50 transition-all duration-300 group shadow-sm">
-                <div className="w-12 h-12 bg-purple-50 dark:bg-purple-500/10 flex items-center justify-center rounded-2xl mb-6 group-hover:-translate-y-1 transition-transform duration-300">
+              <div className="p-8 rounded-lg cursor-pointer bg-white dark:bg-[#111] border border-gray-200/80 dark:border-white/10 hover:border-purple-500/50 transition-all duration-300 group shadow-sm">
+                <div className="w-12 h-12 bg-purple-50 dark:bg-purple-500/10 flex items-center justify-center rounded-md mb-6 group-hover:-translate-y-1 transition-transform duration-300">
                   <Megaphone className="w-6 h-6 text-purple-600 dark:text-purple-400" />
                 </div>
                 <h3 className="text-xl font-extrabold mb-2.5">Verified Announcements</h3>
@@ -184,7 +191,6 @@ function Landing() {
             </div>
           </section>
 
-          {/* Frequently Asked Questions */}
           <section className="py-16 relative z-10 w-[90%] max-w-7xl mx-auto mb-10">
             <div className="flex items-center justify-center gap-2 text-indigo-600 dark:text-indigo-400 font-extrabold text-xs uppercase tracking-wider mb-2">
               <HelpCircle className="w-4 h-4" /> System Knowledge Base
@@ -193,7 +199,7 @@ function Landing() {
             
             <div className="space-y-3 max-w-3xl mx-auto">
               {faqs.map((faq, idx) => (
-                <div key={idx} className="border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden bg-white dark:bg-[#111] transition-all">
+                <div key={idx} className="border border-gray-200 dark:border-white/10 rounded-md overflow-hidden bg-white dark:bg-[#111] transition-all">
                   <button 
                     onClick={() => toggleFaq(idx)} 
                     className="w-full p-5 text-left font-extrabold text-sm flex justify-between items-center gap-4 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
@@ -212,6 +218,7 @@ function Landing() {
           </section>
         </>
       )}
+
       <footer className="w-full border-t border-gray-200/60 dark:border-white/10 py-8 relative z-10 bg-white/40 dark:bg-black/40 backdrop-blur-md mt-auto">
         <div className="w-[90%] max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-gray-500 dark:text-gray-400 text-xs font-semibold">
           <div className="flex items-center gap-2 font-bold text-gray-700 dark:text-gray-300">
